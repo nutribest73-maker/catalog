@@ -4,43 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NutriBest — Best Nutrition Just For You</title>
+  <meta property="og:site_name" content="NutriBest" />
+  <meta property="og:title" content="NutriBest — Best Nutrition Just For You" />
+  <meta property="og:description" content="Katalog suplemen kesehatan pilihan NutriBest. Lihat detail kandungan, bandingkan produk, dan pesan langsung via WhatsApp." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #F8F9F4;
-      --bg-soft: #F1F4EA;
-      --bg-search: #F3F5EE;
+      /* User-specified Organic Wellness Palette */
+      --bg-main: #F5F5E9;
+      --bg-soft: #E5EFD8;
+      --bg-search: #FFFDF2;
       --surface: #FFFFFF;
-      --surface-tint-sage: #EBF3E3;
-      --surface-tint-cream: #FDF4DC;
-      --surface-tint-blue: #E7F2F8;
-      --surface-tint-peach: #FBECE8;
-      --primary: #52732E;
-      --primary-hover: #435F24;
-      --primary-light: #6E9641;
-      --primary-soft: #DCE8CE;
-      --chart-soft: #B5CE95;
-      --chart-olive: #5E8B3E;
-      --chart-amber: #F2C94C;
-      --chart-coral: #EB7A6B;
-      --chart-lavender: #9B86BD;
-      --text-main: #1F291A;
-      --text-muted: #747E6E;
-      --text-light: #96A090;
-      --border: #E8EDE2;
-      --danger: #D65A47;
-      --danger-soft: #FBECE8;
-      --warning: #B8841E;
-      --shadow-sm: 0 6px 20px rgba(55, 75, 35, 0.04);
-      --shadow-md: 0 8px 24px rgba(55, 75, 35, 0.05);
-      --shadow-lg: 0 18px 42px rgba(31, 41, 26, 0.10);
+      --cream: #FFFDF2;
+      --soft-green: #E5EFD8;
+      --primary: #438B32;
+      --primary-hover: #254E2C;
+      --deep-green: #254E2C;
+      --primary-light: #63A850;
+      --primary-soft: #D3E5C2;
+      --text-main: #283326;
+      --text-muted: #7D8576;
+      --text-light: #969E8F;
+
+      /* Subtle Organic Tints for Dashboard & Cards */
+      --tint-sage: #E5EFD8;
+      --tint-cream: #FFFDF2;
+      --tint-blue: #E7F1EC;
+      --tint-peach: #F9EDE4;
+      --tint-gold: #F8F0D2;
+
+      --border: rgba(67, 139, 50, 0.14);
+      --border-soft: rgba(40, 51, 38, 0.08);
+      --danger: #C95642;
+      --danger-soft: #FBEBE7;
+      --warning: #B58222;
+
+      --shadow-sm: 0 6px 20px rgba(37, 78, 44, 0.05);
+      --shadow-md: 0 12px 32px rgba(37, 78, 44, 0.07);
+      --shadow-lg: 0 22px 48px rgba(37, 78, 44, 0.12);
       --radius-sm: 14px;
       --radius-md: 18px;
-      --radius-lg: 22px;
+      --radius-lg: 24px;
+      --radius-xl: 30px;
       --radius-pill: 999px;
-      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition: all 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     * {
@@ -53,16 +63,58 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-main);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(232, 240, 220, 0.72) 0%, transparent 42%),
-        radial-gradient(circle at 88% 35%, rgba(232, 240, 220, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 20% 85%, rgba(253, 244, 220, 0.55) 0%, transparent 40%);
+        radial-gradient(circle at 8% 6%, rgba(229, 239, 216, 0.95) 0%, transparent 38%),
+        radial-gradient(circle at 92% 18%, rgba(229, 239, 216, 0.8) 0%, transparent 42%),
+        radial-gradient(circle at 14% 72%, rgba(255, 253, 242, 0.9) 0%, transparent 40%),
+        radial-gradient(circle at 85% 88%, rgba(229, 239, 216, 0.72) 0%, transparent 45%);
       background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Botanical Layer */
+    .ambient-botanicals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-leaf-top {
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 320px;
+      height: 320px;
+      opacity: 0.34;
+    }
+
+    .ambient-leaf-left {
+      position: absolute;
+      top: 42%;
+      left: -60px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.25;
+      transform: rotate(-18deg);
+    }
+
+    .ambient-blob-bottom {
+      position: absolute;
+      bottom: -120px;
+      right: 10%;
+      width: 460px;
+      height: 280px;
+      border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;
+      background: linear-gradient(135deg, rgba(229, 239, 216, 0.7), rgba(255, 253, 242, 0.5));
+      filter: blur(2px);
     }
 
     button, input, select, textarea {
@@ -81,24 +133,27 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(248, 249, 244, 0.86);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(232, 237, 226, 0.8);
+      background: rgba(245, 245, 233, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(67, 139, 50, 0.1);
     }
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
+      position: relative;
+      z-index: 1;
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
-      gap: 12px;
+      height: 78px;
+      gap: 14px;
     }
 
     .brand {
@@ -109,11 +164,11 @@
     }
 
     .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      width: 48px;
+      height: 48px;
+      border-radius: 17px;
+      background: linear-gradient(145deg, var(--cream), var(--soft-green));
+      border: 1px solid rgba(67, 139, 50, 0.2);
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
@@ -122,17 +177,18 @@
     }
 
     .brand-text h1 {
-      font-size: 1.28rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-      line-height: 1.1;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--deep-green);
+      line-height: 1.08;
     }
 
     .brand-text span {
       display: block;
       font-size: 0.74rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -141,7 +197,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--surface);
+      background: var(--cream);
       padding: 5px;
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-sm);
@@ -149,7 +205,7 @@
     }
 
     .nav-pill {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: var(--radius-pill);
       font-size: 0.85rem;
       font-weight: 600;
@@ -157,153 +213,239 @@
       transition: var(--transition);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       white-space: nowrap;
     }
 
     .nav-pill:hover {
-      color: var(--text-main);
-      background: var(--bg-soft);
+      color: var(--deep-green);
+      background: var(--soft-green);
     }
 
     .nav-pill.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--deep-green));
       color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(82, 115, 46, 0.25);
+      box-shadow: 0 6px 16px rgba(67, 139, 50, 0.26);
     }
 
     .badge-count {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.26);
       color: inherit;
       padding: 1px 8px;
       border-radius: var(--radius-pill);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
     }
 
     .nav-pill:not(.active) .badge-count {
-      background: var(--surface-tint-sage);
-      color: var(--primary);
+      background: var(--soft-green);
+      color: var(--deep-green);
     }
 
     /* Main Content */
     main {
       flex: 1;
-      padding: 24px 0 88px;
+      padding: 26px 0 96px;
     }
 
-    /* Hero Banner (Screen 1 & 2 Aesthetic) */
+    /* Hero Section — Organic Botanical Wellness Layout */
     .hero-card {
-      background: radial-gradient(circle at 85% 20%, #E8F0DC 0%, #FFFFFF 62%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 30px 34px;
-      margin-bottom: 24px;
-      display: flex;
+      background: linear-gradient(135deg, #FFFDF2 0%, #EFF5E6 56%, #E5EFD8 100%);
+      border: 1px solid rgba(67, 139, 50, 0.16);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 32px;
       box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
     }
 
+    .hero-decor-curve {
+      position: absolute;
+      right: -80px;
+      bottom: -90px;
+      width: 380px;
+      height: 380px;
+      border-radius: 54% 46% 42% 58% / 60% 45% 55% 40%;
+      background: rgba(67, 139, 50, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-decor-leaf {
+      position: absolute;
+      top: -18px;
+      left: 38%;
+      width: 120px;
+      height: 120px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
     .hero-content {
-      max-width: 600px;
-      z-index: 1;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-leaf-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-tint-sage);
-      color: var(--primary);
-      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(67, 139, 50, 0.18);
+      color: var(--deep-green);
+      padding: 7px 16px;
       border-radius: var(--radius-pill);
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(37, 78, 44, 0.05);
     }
 
     .hero-title {
-      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.14;
-      color: var(--text-main);
-      margin-bottom: 10px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--deep-green);
+      margin-bottom: 14px;
     }
 
     .hero-subtitle {
-      font-size: 0.94rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+      max-width: 540px;
+      line-height: 1.65;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
-    /* Screen 2 Daily Goal Ring Card Style */
-    .hero-goal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      display: flex;
+    /* Inline Stats Card inside Hero */
+    .hero-stats-strip {
+      display: inline-flex;
       align-items: center;
       gap: 18px;
+      background: rgba(255, 253, 242, 0.92);
+      border: 1px solid rgba(67, 139, 50, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
       box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
     }
 
     .hero-goal-text span {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .hero-goal-text strong {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.28rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-main);
-      margin: 2px 0 8px;
+      color: var(--deep-green);
+      margin: 1px 0 7px;
     }
 
     .hero-progress-track {
-      width: 110px;
+      width: 118px;
       height: 7px;
-      background: var(--surface-tint-sage);
+      background: var(--soft-green);
       border-radius: var(--radius-pill);
       overflow: hidden;
     }
 
     .hero-progress-fill {
       height: 100%;
-      background: var(--primary);
+      background: linear-gradient(90deg, var(--primary), var(--deep-green));
       border-radius: var(--radius-pill);
     }
 
     .hero-ring-wrap {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-ring-wrap span {
+      position: absolute;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--deep-green);
+    }
+
+    /* Hero Right Lifestyle Visual */
+    .hero-visual-wrap {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .hero-ring-wrap span {
+    .hero-image-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 4 / 3.6;
+      border-radius: 36px 24px 48px 24px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 253, 242, 0.9);
+      box-shadow: 0 22px 48px rgba(37, 78, 44, 0.16);
+      background: linear-gradient(145deg, #DCEAD0, #FFFDF2);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-floating-chip {
       position: absolute;
-      font-size: 0.85rem;
-      font-weight: 800;
+      bottom: -10px;
+      left: -12px;
+      background: var(--cream);
+      border: 1px solid rgba(67, 139, 50, 0.16);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--deep-green);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-floating-chip-top {
+      position: absolute;
+      top: 14px;
+      right: -10px;
+      background: rgba(255, 253, 242, 0.96);
+      border: 1px solid rgba(67, 139, 50, 0.16);
+      border-radius: var(--radius-md);
+      padding: 8px 13px;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--primary);
+      box-shadow: var(--shadow-sm);
     }
 
     /* Buttons */
@@ -312,41 +454,42 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
+      padding: 12px 22px;
       border-radius: var(--radius-pill);
       font-size: 0.87rem;
-      font-weight: 600;
+      font-weight: 700;
       transition: var(--transition);
       white-space: nowrap;
       text-decoration: none;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--deep-green) 100%);
       color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(82, 115, 46, 0.24);
+      box-shadow: 0 8px 20px rgba(67, 139, 50, 0.28);
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, var(--deep-green) 0%, #1B3B21 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(37, 78, 44, 0.32);
     }
 
     .btn-secondary {
-      background: var(--surface);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--deep-green);
+      border: 1px solid rgba(67, 139, 50, 0.22);
       box-shadow: var(--shadow-sm);
     }
 
     .btn-secondary:hover {
-      background: var(--bg-soft);
-      border-color: var(--primary-soft);
+      background: var(--soft-green);
+      border-color: var(--primary);
     }
 
     .btn-soft {
-      background: var(--surface-tint-sage);
-      color: var(--primary);
+      background: var(--soft-green);
+      color: var(--deep-green);
     }
 
     .btn-soft:hover {
@@ -364,63 +507,65 @@
     }
 
     .btn-sm {
-      padding: 7px 14px;
+      padding: 8px 15px;
       font-size: 0.8rem;
     }
 
     .btn-icon-circle {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg-search);
-      color: var(--text-main);
+      background: var(--cream);
+      color: var(--deep-green);
       border: 1px solid var(--border);
       transition: var(--transition);
       flex-shrink: 0;
     }
 
     .btn-icon-circle:hover {
-      background: var(--surface-tint-sage);
+      background: var(--soft-green);
       color: var(--primary);
-      border-color: var(--primary-soft);
+      border-color: var(--primary);
     }
 
-    /* Search & Filter Bar (Screen 2 & Screen 3 Style) */
+    /* Search & Filter Bar — Soft Cream Container */
     .filter-section {
-      background: var(--surface);
+      background: linear-gradient(180deg, #FFFDF2 0%, #F7F9F0 100%);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      margin-bottom: 24px;
+      padding: 24px 26px;
+      margin-bottom: 30px;
       box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(67, 139, 50, 0.14);
+      position: relative;
+      overflow: hidden;
     }
 
     .search-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .search-box {
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--bg-search);
-      border: 1.5px solid transparent;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(67, 139, 50, 0.16);
       border-radius: var(--radius-pill);
-      padding: 12px 18px;
+      padding: 13px 20px;
+      box-shadow: inset 0 2px 6px rgba(37, 78, 44, 0.03);
       transition: var(--transition);
     }
 
     .search-box:focus-within {
-      background: var(--surface);
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(82, 115, 46, 0.1);
+      box-shadow: 0 0 0 4px rgba(67, 139, 50, 0.12);
     }
 
     .search-box input {
@@ -428,7 +573,7 @@
       background: transparent;
       outline: none;
       width: 100%;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--text-main);
     }
 
@@ -437,23 +582,23 @@
     }
 
     .filter-group {
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .filter-label {
       font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      color: var(--deep-green);
+      margin-bottom: 9px;
       display: block;
     }
 
     .pill-scroll {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: none;
@@ -464,137 +609,163 @@
     }
 
     .filter-pill {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: var(--radius-pill);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      background: var(--bg-search);
-      color: var(--text-muted);
+      background: var(--soft-green);
+      color: var(--deep-green);
+      border: 1px solid rgba(67, 139, 50, 0.1);
       white-space: nowrap;
       transition: var(--transition);
     }
 
     .filter-pill:hover {
-      background: var(--surface-tint-sage);
-      color: var(--primary);
+      background: #D8E7C8;
+      transform: translateY(-1px);
     }
 
     .filter-pill.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--deep-green));
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(82, 115, 46, 0.24);
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(67, 139, 50, 0.25);
     }
 
-    /* Product Catalog Grid (Screen 3 "Fruits" Card Style) */
+    /* Product Catalog Grid — Organic Wellness Cards */
     .catalog-header {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       gap: 12px;
       flex-wrap: wrap;
     }
 
     .section-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--text-main);
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--deep-green);
       letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     .result-meta {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+      gap: 22px;
     }
 
     .product-card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(67, 139, 50, 0.13);
+      box-shadow: 0 10px 26px rgba(37, 78, 44, 0.06);
       display: flex;
       flex-direction: column;
       transition: var(--transition);
       position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::after {
+      content: '';
+      position: absolute;
+      bottom: -36px;
+      right: -36px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 239, 216, 0.65) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--primary-soft);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(37, 78, 44, 0.12);
+      border-color: rgba(67, 139, 50, 0.32);
     }
 
     .product-thumb {
       width: 100%;
-      height: 175px;
-      border-radius: var(--radius-md);
-      background: radial-gradient(circle at center, var(--surface-tint-sage) 0%, #F7F9F3 100%);
+      height: 210px;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #E5EFD8 0%, #F1F6E8 55%, #FFFDF2 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
       cursor: pointer;
     }
 
     .product-thumb-circle {
-      width: 112px;
-      height: 112px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.78);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 253, 242, 0.65) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(82, 115, 46, 0.08);
+      box-shadow: 0 10px 26px rgba(67, 139, 50, 0.11);
+      transition: transform 0.32s ease;
+    }
+
+    .product-card:hover .product-thumb-circle {
+      transform: scale(1.06);
     }
 
     .product-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      transition: transform 0.4s ease;
     }
 
     .product-card:hover .product-thumb img {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     .thumb-badge-top {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--primary);
-      font-size: 0.71rem;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 253, 242, 0.95);
+      color: var(--deep-green);
+      border: 1px solid rgba(67, 139, 50, 0.18);
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 12px rgba(37, 78, 44, 0.08);
+      z-index: 2;
     }
 
     .product-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 9px;
+      position: relative;
+      z-index: 1;
     }
 
     .tag-chip {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 9px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: var(--surface-tint-sage);
-      color: var(--primary);
+      background: var(--soft-green);
+      color: var(--deep-green);
     }
 
     .product-title-row {
@@ -603,13 +774,15 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
     }
 
     .product-title {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1.04rem;
+      font-weight: 800;
       color: var(--text-main);
-      line-height: 1.3;
+      line-height: 1.32;
       cursor: pointer;
     }
 
@@ -619,19 +792,25 @@
 
     .product-meta {
       font-size: 0.79rem;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--primary);
       margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
     }
 
     .product-ingredient-preview {
-      font-size: 0.78rem;
-      color: var(--text-light);
+      font-size: 0.8rem;
+      color: var(--text-muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex: 1;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
     }
 
     .product-footer {
@@ -639,14 +818,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      padding-top: 13px;
+      border-top: 1px solid rgba(67, 139, 50, 0.12);
+      position: relative;
+      z-index: 1;
     }
 
     .product-price {
-      font-size: 1.04rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--deep-green);
+      letter-spacing: -0.01em;
     }
 
     .product-card-actions {
@@ -655,14 +837,14 @@
       gap: 6px;
     }
 
-    /* Circular "+" Compare Button (Screen 3 bottom-right style) */
+    /* Circular "+" Compare Button */
     .circle-plus-btn {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: var(--bg-search);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--deep-green);
+      border: 1.5px solid rgba(67, 139, 50, 0.24);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -673,29 +855,30 @@
     }
 
     .circle-plus-btn:hover {
-      background: var(--surface-tint-sage);
+      background: var(--soft-green);
       color: var(--primary);
-      border-color: var(--primary-soft);
+      border-color: var(--primary);
     }
 
     .circle-plus-btn.active {
       background: var(--primary);
       color: #FFFFFF;
       border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(82, 115, 46, 0.25);
+      box-shadow: 0 4px 12px rgba(67, 139, 50, 0.3);
     }
 
     /* Floating Compare Bar */
     .floating-compare {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--text-main);
+      background: var(--deep-green);
       color: #FFFFFF;
       padding: 12px 20px;
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 253, 242, 0.16);
       display: flex;
       align-items: center;
       gap: 14px;
@@ -711,7 +894,7 @@
 
     .floating-compare-info {
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
@@ -723,11 +906,11 @@
     }
 
     .floating-dot {
-      background: rgba(255,255,255,0.16);
+      background: rgba(255, 255, 255, 0.16);
       padding: 4px 10px;
       border-radius: var(--radius-pill);
       font-size: 0.74rem;
-      max-width: 110px;
+      max-width: 115px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -735,9 +918,9 @@
 
     /* Comparison View (M2) */
     .compare-panel {
-      background: var(--surface);
+      background: var(--cream);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 26px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
     }
@@ -745,32 +928,32 @@
     .compare-selector-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 18px 0 24px;
+      gap: 14px;
+      margin: 20px 0 24px;
     }
 
     .compare-slot-box {
-      background: var(--bg-search);
-      border: 1.5px dashed #C7D6BC;
+      background: var(--soft-green);
+      border: 1.5px dashed rgba(67, 139, 50, 0.35);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 13px 15px;
     }
 
     .compare-slot-box label {
       display: block;
       font-size: 0.73rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--deep-green);
       margin-bottom: 6px;
       text-transform: uppercase;
     }
 
     .compare-slot-box select {
       width: 100%;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: #FFFFFF;
       font-size: 0.85rem;
       font-weight: 600;
       outline: none;
@@ -780,6 +963,7 @@
       overflow-x: auto;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
+      background: #FFFFFF;
     }
 
     .compare-table {
@@ -809,10 +993,10 @@
     }
 
     .compare-table th {
-      width: 180px;
-      background: var(--bg-main);
+      width: 185px;
+      background: #F4F7EE;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--deep-green);
       font-size: 0.79rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -820,18 +1004,20 @@
 
     .compare-prod-header {
       text-align: center;
+      background: var(--cream);
     }
 
     .compare-prod-img {
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       border-radius: var(--radius-md);
-      background: var(--surface-tint-sage);
+      background: linear-gradient(145deg, var(--soft-green), var(--cream));
       margin: 0 auto 10px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid var(--border);
     }
 
     .compare-prod-img img {
@@ -840,11 +1026,11 @@
       object-fit: cover;
     }
 
-    /* Admin Layout & Dashboard (Screens 4, 5, 6 Pastel & Chart Style) */
+    /* Admin Layout & Dashboard */
     .admin-header-card {
-      background: var(--surface);
+      background: linear-gradient(135deg, var(--cream), var(--soft-green));
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      padding: 22px 26px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
       margin-bottom: 20px;
@@ -865,7 +1051,7 @@
     .admin-tab {
       padding: 10px 18px;
       border-radius: var(--radius-pill);
-      background: var(--surface);
+      background: var(--cream);
       border: 1px solid var(--border);
       font-size: 0.85rem;
       font-weight: 700;
@@ -874,21 +1060,20 @@
     }
 
     .admin-tab:hover {
-      background: var(--surface-tint-sage);
-      color: var(--primary);
+      background: var(--soft-green);
+      color: var(--deep-green);
     }
 
     .admin-tab.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--deep-green));
       color: #FFFFFF;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(82, 115, 46, 0.24);
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(67, 139, 50, 0.25);
     }
 
-    /* 4 Signature Pastel Cards from Screen 2 ("Nutrition Today") */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 16px;
       margin-bottom: 24px;
     }
@@ -900,19 +1085,19 @@
       align-items: center;
       gap: 16px;
       box-shadow: var(--shadow-sm);
-      border: 1px solid rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(67, 139, 50, 0.08);
     }
 
-    .stat-card.sage { background: var(--surface-tint-sage); }
-    .stat-card.blue { background: var(--surface-tint-blue); }
-    .stat-card.peach { background: var(--surface-tint-peach); }
-    .stat-card.cream { background: var(--surface-tint-cream); }
+    .stat-card.sage { background: var(--tint-sage); }
+    .stat-card.blue { background: var(--tint-blue); }
+    .stat-card.peach { background: var(--tint-peach); }
+    .stat-card.cream { background: var(--tint-gold); }
 
     .stat-icon {
       width: 48px;
       height: 48px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -931,7 +1116,7 @@
       display: block;
       font-size: 1.65rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--deep-green);
       line-height: 1.2;
       margin-top: 2px;
     }
@@ -943,7 +1128,7 @@
     }
 
     .chart-card {
-      background: var(--surface);
+      background: var(--cream);
       border-radius: var(--radius-lg);
       padding: 24px;
       border: 1px solid var(--border);
@@ -953,7 +1138,7 @@
     .chart-card h3 {
       font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      color: var(--deep-green);
       margin-bottom: 4px;
     }
 
@@ -963,7 +1148,6 @@
       margin-bottom: 20px;
     }
 
-    /* Bar Chart (Screen 5 "Statistics" Rounded Bars & Floating Pill Callout) */
     .bar-chart {
       display: flex;
       align-items: flex-end;
@@ -987,8 +1171,8 @@
     .bar-val {
       font-size: 0.72rem;
       font-weight: 700;
-      background: var(--surface-tint-sage);
-      color: var(--primary);
+      background: var(--soft-green);
+      color: var(--deep-green);
       padding: 3px 9px;
       border-radius: var(--radius-pill);
       margin-bottom: 7px;
@@ -999,21 +1183,20 @@
     .bar-col:hover .bar-val {
       background: var(--primary);
       color: #FFFFFF;
-      box-shadow: 0 3px 8px rgba(82, 115, 46, 0.25);
     }
 
     .bar-fill {
       width: 100%;
       max-width: 32px;
       border-radius: 12px 12px 6px 6px;
-      background: var(--chart-soft);
+      background: #B8D4A0;
       transition: height 0.4s ease, background 0.2s ease;
       min-height: 14px;
     }
 
     .bar-col.peak .bar-fill,
     .bar-col:hover .bar-fill {
-      background: var(--primary);
+      background: linear-gradient(180deg, var(--primary), var(--deep-green));
     }
 
     .bar-label {
@@ -1025,7 +1208,6 @@
       word-break: break-word;
     }
 
-    /* Donut Chart (Screen 4 "Nutrition" Thick 4-Color Ring) */
     .donut-layout {
       display: flex;
       flex-wrap: wrap;
@@ -1055,6 +1237,7 @@
     .donut-center strong {
       font-size: 1.5rem;
       font-weight: 800;
+      color: var(--deep-green);
       line-height: 1.1;
     }
 
@@ -1095,9 +1278,9 @@
 
     /* Admin Data Table & Cards */
     .panel-card {
-      background: var(--surface);
+      background: var(--cream);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 24px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
     }
@@ -1121,6 +1304,7 @@
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      background: #FFFFFF;
     }
 
     .data-table {
@@ -1130,13 +1314,13 @@
     }
 
     .data-table th {
-      background: var(--bg-main);
-      padding: 12px 14px;
+      background: #F4F7EE;
+      padding: 13px 14px;
       text-align: left;
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--deep-green);
       border-bottom: 1px solid var(--border);
     }
 
@@ -1163,16 +1347,15 @@
     }
 
     .status-pill.tampil {
-      background: var(--surface-tint-sage);
-      color: var(--primary);
+      background: var(--soft-green);
+      color: var(--deep-green);
     }
 
     .status-pill.sembunyikan {
-      background: var(--surface-tint-peach);
+      background: var(--danger-soft);
       color: var(--danger);
     }
 
-    /* Category Grid (M5) */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -1183,14 +1366,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      background: var(--bg-search);
+      padding: 12px 15px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       margin-bottom: 10px;
       gap: 10px;
     }
 
-    /* WhatsApp Copy Generator (M6) */
     .wa-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
@@ -1204,13 +1387,13 @@
     }
 
     .wa-preview-box {
-      background: var(--surface-tint-sage);
-      border: 1px solid var(--primary-soft);
+      background: var(--soft-green);
+      border: 1px solid rgba(67, 139, 50, 0.24);
       border-radius: var(--radius-md);
       padding: 18px;
       font-size: 0.88rem;
       white-space: pre-wrap;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-main);
       min-height: 280px;
     }
@@ -1219,8 +1402,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(31, 41, 26, 0.45);
-      backdrop-filter: blur(5px);
+      background: rgba(37, 78, 44, 0.42);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1235,10 +1418,11 @@
     }
 
     .modal-box {
-      background: var(--surface);
+      background: var(--cream);
+      border: 1px solid rgba(67, 139, 50, 0.16);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 680px;
+      max-width: 690px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 26px;
@@ -1259,37 +1443,27 @@
     }
 
     .modal-header h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--deep-green);
       line-height: 1.25;
     }
 
-    /* Detail Product Modal */
     .detail-hero {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 20px;
+      grid-template-columns: 210px 1fr;
+      gap: 22px;
       margin-bottom: 20px;
       align-items: center;
     }
 
-    @media (max-width: 640px) {
-      .detail-hero {
-        grid-template-columns: 1fr;
-      }
-      .hero-goal-card {
-        display: none;
-      }
-      .floating-compare-items {
-        display: none;
-      }
-    }
-
     .detail-img {
       width: 100%;
-      height: 200px;
-      border-radius: var(--radius-md);
-      background: var(--surface-tint-sage);
+      height: 210px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--soft-green), #FFFFFF);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1309,15 +1483,10 @@
       margin-bottom: 16px;
     }
 
-    @media (max-width: 540px) {
-      .spec-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .spec-item {
-      background: var(--bg-search);
-      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 13px 15px;
       border-radius: var(--radius-sm);
     }
 
@@ -1327,11 +1496,12 @@
 
     .spec-item span {
       display: block;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 3px;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 4px;
     }
 
     .spec-item p {
@@ -1347,12 +1517,6 @@
       gap: 14px;
     }
 
-    @media (max-width: 580px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .form-group {
       display: flex;
       flex-direction: column;
@@ -1366,7 +1530,7 @@
     .form-group label {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--deep-green);
     }
 
     .req {
@@ -1377,15 +1541,15 @@
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
-      background: var(--bg-search);
+      background: #FFFFFF;
       font-size: 0.88rem;
       outline: none;
       transition: var(--transition);
     }
 
     .form-control:focus {
-      background: var(--surface);
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 139, 50, 0.12);
     }
 
     textarea.form-control {
@@ -1398,7 +1562,7 @@
       flex-wrap: wrap;
       gap: 8px;
       padding: 10px;
-      background: var(--bg-search);
+      background: #FFFFFF;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
     }
@@ -1409,7 +1573,7 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: var(--radius-pill);
-      background: var(--surface);
+      background: var(--cream);
       border: 1px solid var(--border);
       font-size: 0.8rem;
       font-weight: 600;
@@ -1423,11 +1587,13 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(67, 139, 50, 0.12);
+      background: rgba(255, 253, 242, 0.85);
       backdrop-filter: blur(8px);
-      padding: 18px 0;
+      padding: 20px 0;
       margin-top: auto;
+      position: relative;
+      z-index: 1;
     }
 
     .footer-inner {
@@ -1435,51 +1601,54 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
     .admin-corner-link {
       font-size: 0.78rem;
-      color: var(--text-light);
+      font-weight: 600;
+      color: var(--text-muted);
       text-decoration: none;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
       transition: var(--transition);
     }
 
     .admin-corner-link:hover {
-      color: var(--primary);
-      background: var(--surface-tint-sage);
+      color: var(--deep-green);
+      background: var(--soft-green);
     }
 
     /* Empty State & Toast */
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
-      background: var(--surface);
+      padding: 52px 20px;
+      background: var(--cream);
       border-radius: var(--radius-lg);
-      border: 1px dashed var(--border);
+      border: 1.5px dashed rgba(67, 139, 50, 0.3);
     }
 
     .empty-state h3 {
-      font-size: 1.05rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--deep-green);
       margin-bottom: 6px;
     }
 
     .empty-state p {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .toast {
       position: fixed;
-      top: 84px;
+      top: 86px;
       right: 20px;
-      background: var(--text-main);
+      background: var(--deep-green);
       color: #FFFFFF;
-      padding: 12px 18px;
+      padding: 12px 20px;
       border-radius: var(--radius-pill);
       font-size: 0.85rem;
       font-weight: 600;
@@ -1491,9 +1660,77 @@
     .hidden {
       display: none !important;
     }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 28px 26px;
+        gap: 24px;
+      }
+      .hero-image-frame {
+        max-width: 100%;
+        aspect-ratio: 16 / 10;
+      }
+      .hero-floating-chip-top {
+        right: 10px;
+      }
+      .hero-floating-chip {
+        left: 10px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        height: auto;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+      .nav-pills {
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-pill {
+        flex: 1;
+        justify-content: center;
+      }
+      .hero-card {
+        padding: 22px 20px;
+        border-radius: 24px;
+      }
+      .hero-stats-strip {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .detail-hero,
+      .spec-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .floating-compare-items {
+        display: none;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Ambient Organic Leaf & Soft Shape Decorations -->
+  <div class="ambient-botanicals" aria-hidden="true">
+    <svg class="ambient-leaf-top" viewBox="0 0 260 260" fill="none">
+      <path d="M220 10C150 30 95 85 70 165C145 140 205 88 220 10Z" fill="#438B32" fill-opacity="0.25"/>
+      <path d="M245 95C190 110 140 155 120 225C185 205 230 160 245 95Z" fill="#254E2C" fill-opacity="0.16"/>
+      <path d="M220 10C165 70 120 120 62 195" stroke="#254E2C" stroke-width="2.5" stroke-opacity="0.22" stroke-linecap="round"/>
+    </svg>
+    <svg class="ambient-leaf-left" viewBox="0 0 220 220" fill="none">
+      <path d="M20 180C35 105 92 48 180 28C155 108 102 162 20 180Z" fill="#438B32" fill-opacity="0.22"/>
+      <path d="M20 180C80 125 130 78 180 28" stroke="#254E2C" stroke-width="2.2" stroke-opacity="0.2" stroke-linecap="round"/>
+    </svg>
+    <div class="ambient-blob-bottom"></div>
+  </div>
 
   <!-- Top Navigation -->
   <header class="topbar">
@@ -1502,12 +1739,12 @@
         <div class="brand-icon" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
             <g transform="rotate(38 32 32)">
-              <rect x="8" y="19" width="48" height="26" rx="13" stroke="#008037" stroke-width="3.2" fill="none"/>
-              <line x1="32" y1="19" x2="32" y2="45" stroke="#008037" stroke-width="3"/>
-              <path d="M29.5 32C25.5 32 23 30 20 27" stroke="#008037" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M24.5 29.5C22.5 25.5 18 24 14.5 26C16 29.5 20 31.5 24.5 29.5Z" stroke="#008037" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
-              <path d="M24.5 34C22.5 38 18 39.5 14.5 37.5C16 34 20 32 24.5 34Z" stroke="#008037" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
-              <path d="M43 26.5C47 26.5 49.5 29 49.5 32.5" stroke="#008037" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="8" y="19" width="48" height="26" rx="13" stroke="#254E2C" stroke-width="3.2" fill="none"/>
+              <line x1="32" y1="19" x2="32" y2="45" stroke="#254E2C" stroke-width="3"/>
+              <path d="M29.5 32C25.5 32 23 30 20 27" stroke="#438B32" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M24.5 29.5C22.5 25.5 18 24 14.5 26C16 29.5 20 31.5 24.5 29.5Z" stroke="#438B32" stroke-width="2.2" stroke-linejoin="round" fill="rgba(67,139,50,0.2)"/>
+              <path d="M24.5 34C22.5 38 18 39.5 14.5 37.5C16 34 20 32 24.5 34Z" stroke="#438B32" stroke-width="2.2" stroke-linejoin="round" fill="rgba(67,139,50,0.2)"/>
+              <path d="M43 26.5C47 26.5 49.5 29 49.5 32.5" stroke="#254E2C" stroke-width="2.5" stroke-linecap="round"/>
             </g>
           </svg>
         </div>
@@ -1537,10 +1774,10 @@
       Bandingkan (<span id="floatCount">0</span>/3)
     </div>
     <div class="floating-compare-items" id="floatItems"></div>
-    <button type="button" class="btn btn-primary btn-sm" onclick="switchPublicView('compare')">
+    <button type="button" class="btn btn-primary btn-sm" style="background:#FFFDF2;color:#254E2C;box-shadow:none;" onclick="switchPublicView('compare')">
       Lihat Tabel
     </button>
-    <button type="button" class="btn-icon-circle" style="width:28px;height:28px;background:rgba(255,255,255,0.15);border:none;color:#fff;" onclick="clearCompare()" title="Reset pilihan">
+    <button type="button" class="btn-icon-circle" style="width:28px;height:28px;background:rgba(255,255,255,0.16);border:none;color:#fff;" onclick="clearCompare()" title="Reset pilihan">
       ✕
     </button>
   </div>
@@ -1555,7 +1792,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>NutriBest</strong> — Best Nutrition Just For You
+        <strong style="color:var(--deep-green);">NutriBest</strong> — Best Nutrition Just For You
       </div>
       <a href="#admin" class="admin-corner-link" id="adminCornerLink" onclick="handleAdminLinkClick(event)">Admin</a>
     </div>
@@ -1794,6 +2031,47 @@
       return 'Rp ' + num.toLocaleString('id-ID');
     }
 
+    function formatRupiahCompact(angka) {
+      const num = Number(angka) || 0;
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    function buildProductShareUrl(product) {
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      return `${baseUrl}?produk=${encodeURIComponent(product.ID)}`;
+    }
+
+    async function shareProductLink(productId, event) {
+      if (event) event.stopPropagation();
+      const p = state.produk.find(item => item.ID === productId);
+      if (!p) return;
+
+      const shareUrl = buildProductShareUrl(p);
+      const shareText = `${p.NamaProduk} — ${formatRupiahCompact(p.Harga)}\nLihat detail & pesan di NutriBest:`;
+
+      if (navigator.share) {
+        try {
+          const shareData = {
+            title: `${p.NamaProduk} | NutriBest`,
+            text: shareText,
+            url: shareUrl
+          };
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = `${shareText}\n${shareUrl}`;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Link produk berhasil disalin!');
+    }
+
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -1841,14 +2119,31 @@
     }
 
     function renderProductVisual(product, size = 'card') {
+      const dim = size === 'small' ? 48 : 82;
+      const jenis = product.IDKategoriJenis || '';
+      const isCollagen = jenis === 'KAT-J02';
+      const isVit = jenis === 'KAT-J03';
+      const isOmega = jenis === 'KAT-J04';
+
+      const capColor = isCollagen ? '#85A872' : isVit ? '#D4A843' : isOmega ? '#C86D51' : '#254E2C';
+      const labelBg = isCollagen ? '#F2F6EC' : isVit ? '#FDF6E2' : isOmega ? '#FAEDE7' : '#E5EFD8';
+      const leafColor = isOmega ? '#C86D51' : '#438B32';
+
       const fallbackSvg = `
-        <svg width="${size === 'small' ? 42 : 66}" height="${size === 'small' ? 42 : 66}" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <rect x="25" y="12" width="30" height="10" rx="4" fill="#52732E"/>
-          <rect x="20" y="24" width="40" height="44" rx="11" fill="#FFFFFF" stroke="#B5CE95" stroke-width="2.5"/>
-          <rect x="26" y="34" width="28" height="22" rx="6" fill="#EBF3E3"/>
-          <path d="M40 49V41" stroke="#52732E" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M40 43C40 39.5 42.8 37 46 37C46 40.5 43.2 43 40 43Z" fill="#6E9641"/>
-          <path d="M40 45C40 42.2 37.8 40 35 40C35 42.8 37.2 45 40 45Z" fill="#52732E"/>
+        <svg width="${dim}" height="${dim}" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <!-- Subtle Botanical Accent Behind Bottle -->
+          <path d="M18 68C14 52 24 38 38 36C36 52 28 64 18 68Z" fill="#438B32" fill-opacity="0.18"/>
+          <path d="M78 66C82 50 74 36 60 34C62 50 68 62 78 66Z" fill="#438B32" fill-opacity="0.16"/>
+          <!-- Supplement Bottle -->
+          <rect x="33" y="14" width="30" height="11" rx="4" fill="${capColor}"/>
+          <rect x="27" y="27" width="42" height="53" rx="13" fill="#FFFFFF" stroke="#C5D8B3" stroke-width="2.5"/>
+          <rect x="33" y="39" width="30" height="27" rx="7" fill="${labelBg}"/>
+          <!-- Organic Leaf Emblem on Label -->
+          <path d="M48 59V48" stroke="${leafColor}" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M48 51C48 46.8 51.5 44 55.5 44C55.5 48.2 52 51 48 51Z" fill="${leafColor}" fill-opacity="0.78"/>
+          <path d="M48 54C48 50.6 45 48 41.5 48C41.5 51.4 44.5 54 48 54Z" fill="${capColor}"/>
+          <!-- Small Natural Accent Dot -->
+          <circle cx="72" cy="24" r="4" fill="#E5EFD8" stroke="#438B32" stroke-width="1.5" stroke-opacity="0.45"/>
         </svg>
       `;
 
@@ -1952,21 +2247,27 @@
         return matchQuery && matchJenis && matchManfaat;
       });
 
-      const ringRadius = 27;
+      const ringRadius = 24;
       const ringCirc = 2 * Math.PI * ringRadius;
       const ringOffset = ringCirc * (1 - readyPct / 100);
 
       return `
         <section class="hero-card">
+          <div class="hero-decor-curve" aria-hidden="true"></div>
+          <svg class="hero-decor-leaf" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <path d="M18 96C26 52 58 22 104 14C92 60 62 88 18 96Z" fill="#438B32"/>
+            <path d="M18 96C50 64 78 38 104 14" stroke="#254E2C" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+
           <div class="hero-content">
             <div class="hero-leaf-badge">
               <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
                 <g transform="rotate(38 32 32)">
-                  <rect x="8" y="19" width="48" height="26" rx="13" stroke="#008037" stroke-width="4" fill="none"/>
-                  <line x1="32" y1="19" x2="32" y2="45" stroke="#008037" stroke-width="3.6"/>
-                  <path d="M24.5 29.5C22.5 25.5 18 24 14.5 26C16 29.5 20 31.5 24.5 29.5Z" stroke="#008037" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
-                  <path d="M24.5 34C22.5 38 18 39.5 14.5 37.5C16 34 20 32 24.5 34Z" stroke="#008037" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
-                  <path d="M43 26.5C47 26.5 49.5 29 49.5 32.5" stroke="#008037" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="8" y="19" width="48" height="26" rx="13" stroke="#254E2C" stroke-width="4" fill="none"/>
+                  <line x1="32" y1="19" x2="32" y2="45" stroke="#254E2C" stroke-width="3.6"/>
+                  <path d="M24.5 29.5C22.5 25.5 18 24 14.5 26C16 29.5 20 31.5 24.5 29.5Z" stroke="#438B32" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+                  <path d="M24.5 34C22.5 38 18 39.5 14.5 37.5C16 34 20 32 24.5 34Z" stroke="#438B32" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+                  <path d="M43 26.5C47 26.5 49.5 29 49.5 32.5" stroke="#254E2C" stroke-width="3" stroke-linecap="round"/>
                 </g>
               </svg>
               <span>NutriBest Wellness Catalog</span>
@@ -1983,22 +2284,40 @@
                 Bandingkan (${state.compareIds.length}/3)
               </button>
             </div>
-          </div>
 
-          <div class="hero-goal-card">
-            <div class="hero-goal-text">
-              <span>Ketersediaan Katalog</span>
-              <strong>${visibleProducts.length} Produk</strong>
-              <div class="hero-progress-track">
-                <div class="hero-progress-fill" style="width:${readyPct}%;"></div>
+            <div class="hero-stats-strip">
+              <div class="hero-goal-text">
+                <span>Ketersediaan Katalog</span>
+                <strong>${visibleProducts.length} Produk</strong>
+                <div class="hero-progress-track">
+                  <div class="hero-progress-fill" style="width:${readyPct}%;"></div>
+                </div>
+              </div>
+              <div class="hero-ring-wrap">
+                <svg width="62" height="62" viewBox="0 0 62 62" style="transform:rotate(-90deg);">
+                  <circle cx="31" cy="31" r="${ringRadius}" fill="transparent" stroke="#E5EFD8" stroke-width="6.5"/>
+                  <circle cx="31" cy="31" r="${ringRadius}" fill="transparent" stroke="#438B32" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOffset}"/>
+                </svg>
+                <span>${readyPct}%</span>
               </div>
             </div>
-            <div class="hero-ring-wrap">
-              <svg width="68" height="68" viewBox="0 0 68 68" style="transform:rotate(-90deg);">
-                <circle cx="34" cy="34" r="${ringRadius}" fill="transparent" stroke="#EBF3E3" stroke-width="7"/>
-                <circle cx="34" cy="34" r="${ringRadius}" fill="transparent" stroke="#52732E" stroke-width="7" stroke-linecap="round" stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOffset}"/>
+          </div>
+
+          <div class="hero-visual-wrap">
+            <div class="hero-image-frame">
+              <img
+                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80"
+                alt="Nutrisi alami dan bahan organik NutriBest"
+                onerror="this.src='https://placehold.co/600x520/E5EFD8/254E2C?text=NutriBest+Wellness';"
+              />
+            </div>
+            <div class="hero-floating-chip-top">100% Kurasi Pilihan</div>
+            <div class="hero-floating-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#438B32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
               </svg>
-              <span>${readyPct}%</span>
+              <span>Alami & Terpercaya</span>
             </div>
           </div>
         </section>
@@ -2006,7 +2325,7 @@
         <section class="filter-section">
           <div class="search-row">
             <div class="search-box">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#747E6E" stroke-width="2.2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#438B32" stroke-width="2.3">
                 <circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5" stroke-linecap="round"/>
               </svg>
               <input
@@ -2016,7 +2335,7 @@
                 value="${escapeHtml(state.searchQuery)}"
                 oninput="handleSearchInput(this.value)"
               />
-              ${state.searchQuery ? `<button type="button" onclick="handleSearchInput('')" style="color:#96A090;font-weight:700;">✕</button>` : ''}
+              ${state.searchQuery ? `<button type="button" onclick="handleSearchInput('')" style="color:#7D8576;font-weight:700;">✕</button>` : ''}
             </div>
             ${(state.searchQuery || state.selectedJenis !== 'ALL' || state.selectedManfaat !== 'ALL') ? `
               <button type="button" class="btn btn-soft btn-sm" onclick="resetCatalogFilters()">Reset</button>
@@ -2164,16 +2483,19 @@
             <div class="detail-hero">
               <div class="detail-img">${renderProductVisual(p)}</div>
               <div>
-                <div style="font-size:1.55rem;font-weight:800;color:var(--primary);margin-bottom:6px;">
+                <div style="font-size:1.65rem;font-weight:800;color:var(--deep-green);margin-bottom:6px;">
                   ${formatRupiah(p.Harga)}
                 </div>
-                <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">
                   ${escapeHtml(p.BentukSediaan)} • ${escapeHtml(p.IsiKemasan)}
                 </p>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;">
                   <a href="${buildWhatsAppUrl(p)}" target="_blank" rel="noopener" class="btn btn-primary">
                     Pesan via WhatsApp
                   </a>
+                  <button type="button" class="btn btn-soft" onclick="shareProductLink('${p.ID}')">
+                    Bagikan Link
+                  </button>
                   <button type="button" class="btn btn-secondary" onclick="toggleCompare('${p.ID}'); openProductDetailModal('${p.ID}');">
                     ${isCompared ? '✓ Dalam Perbandingan' : '+ Bandingkan Produk'}
                   </button>
@@ -2218,9 +2540,9 @@
                 <span>Keunggulan</span>
                 <p>${displayOptional(p.Keunggulan)}</p>
               </div>
-              <div class="spec-item full" style="background:var(--surface-tint-sage);">
+              <div class="spec-item full" style="background:var(--soft-green);border-color:rgba(67,139,50,0.2);">
                 <span>Cara Pakai / Aturan Konsumsi</span>
-                <p style="font-weight:600;">${escapeHtml(p.AturanPakai)}</p>
+                <p style="font-weight:700;color:var(--deep-green);">${escapeHtml(p.AturanPakai)}</p>
               </div>
             </div>
           </div>
@@ -2244,7 +2566,7 @@
           <div class="catalog-header">
             <div>
               <h2 class="section-title">Perbandingan Spesifikasi Produk</h2>
-              <p class="result-meta">Pilih minimal 2 dan maksimal 3 produk aktif dari katalog untuk dibandingkan berdampingan.</p>
+              <p class="result-meta" style="margin-top:4px;">Pilih minimal 2 dan maksimal 3 produk aktif dari katalog untuk dibandingkan berdampingan.</p>
             </div>
             <div style="display:flex;gap:8px;">
               ${selectedProducts.length > 0 ? `<button type="button" class="btn btn-soft btn-sm" onclick="clearCompare()">Hapus Semua Pilihan</button>` : ''}
@@ -2287,7 +2609,7 @@
                     ${selectedProducts.map((p, idx) => `
                       <td class="compare-prod-header">
                         <div class="compare-prod-img">${renderProductVisual(p, 'small')}</div>
-                        <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">${escapeHtml(p.NamaProduk)}</div>
+                        <div style="font-weight:800;font-size:0.95rem;color:var(--deep-green);margin-bottom:4px;">${escapeHtml(p.NamaProduk)}</div>
                         <div style="display:flex;justify-content:center;gap:6px;margin-top:8px;">
                           <a href="${buildWhatsAppUrl(p)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Pesan WA</a>
                           <button type="button" class="btn btn-danger btn-sm" onclick="removeCompareSlot(${idx})">Hapus</button>
@@ -2299,7 +2621,7 @@
                 <tbody>
                   <tr>
                     <th>Harga</th>
-                    ${selectedProducts.map(p => `<td style="font-weight:800;color:var(--primary);font-size:1rem;">${formatRupiah(p.Harga)}</td>`).join('')}
+                    ${selectedProducts.map(p => `<td style="font-weight:800;color:var(--primary);font-size:1.02rem;">${formatRupiah(p.Harga)}</td>`).join('')}
                   </tr>
                   <tr>
                     <th>Kategori Jenis</th>
@@ -2339,7 +2661,7 @@
                   </tr>
                   <tr>
                     <th>Cara Pakai</th>
-                    ${selectedProducts.map(p => `<td style="font-weight:600;">${escapeHtml(p.AturanPakai)}</td>`).join('')}
+                    ${selectedProducts.map(p => `<td style="font-weight:600;color:var(--deep-green);">${escapeHtml(p.AturanPakai)}</td>`).join('')}
                   </tr>
                 </tbody>
               </table>
@@ -2465,7 +2787,7 @@
             <div style="font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;">
               Panel Manajemen Admin
             </div>
-            <h2 style="font-size:1.3rem;font-weight:800;margin-top:2px;">Halo, ${escapeHtml(state.session.NamaLengkap)}</h2>
+            <h2 style="font-family:'Fraunces',Georgia,serif;font-size:1.38rem;font-weight:700;color:var(--deep-green);margin-top:2px;">Halo, ${escapeHtml(state.session.NamaLengkap)}</h2>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" class="btn btn-soft btn-sm" onclick="openSettingsModal()">⚙ Konfigurasi WA & Sheets</button>
@@ -2505,7 +2827,7 @@
       const maxJenis = Math.max(1, ...jenisCounts.map(i => i.count));
 
       const manfaatCats = state.kategori.filter(k => k.TipeKategori === 'Manfaat');
-      const palette = ['#5E8B3E', '#F2C94C', '#EB7A6B', '#9B86BD', '#6BA5B8'];
+      const palette = ['#438B32', '#D4A843', '#C86D51', '#7A9E7E', '#5D8AA8'];
       const manfaatCounts = manfaatCats.map((k, idx) => ({
         name: k.NamaKategori,
         count: state.produk.filter(p => String(p.IDKategoriManfaat || '').split(',').map(s => s.trim()).includes(k.ID)).length,
@@ -2537,7 +2859,7 @@
           </div>
 
           <div class="stat-card blue">
-            <div class="stat-icon" style="color:#3B7A9E;">
+            <div class="stat-icon" style="color:var(--deep-green);">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
             <div class="stat-info">
@@ -2594,7 +2916,7 @@
             <div class="donut-layout">
               <div class="donut-wrap">
                 <svg width="176" height="176" viewBox="0 0 176 176" style="transform:rotate(-90deg);">
-                  <circle cx="88" cy="88" r="${radius}" fill="transparent" stroke="#F1F4EA" stroke-width="24"/>
+                  <circle cx="88" cy="88" r="${radius}" fill="transparent" stroke="#E5EFD8" stroke-width="24"/>
                   ${donutSegments}
                 </svg>
                 <div class="donut-center">
@@ -2622,9 +2944,9 @@
     /**
      * M4. MANAJEMEN PRODUK (CRUD, Toggle Visibilitas, Impor/Ekspor CSV)
      */
-    function renderAdminProducts() {
+    function getFilteredAdminProducts() {
       const q = state.adminSearch.trim().toLowerCase();
-      const filtered = state.produk.filter(p => {
+      return state.produk.filter(p => {
         const matchQ = !q ||
           p.NamaProduk.toLowerCase().includes(q) ||
           p.KandunganUtama.toLowerCase().includes(q) ||
@@ -2632,6 +2954,53 @@
         const matchStatus = state.adminStatusFilter === 'ALL' || p.StatusTampil === state.adminStatusFilter;
         return matchQ && matchStatus;
       });
+    }
+
+    function renderAdminProductRows(filtered) {
+      if (filtered.length === 0) {
+        return `<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">Belum ada data produk yang sesuai.</td></tr>`;
+      }
+      return filtered.map(p => `
+        <tr>
+          <td>
+            <div style="font-weight:700;color:var(--text-main);">${escapeHtml(p.NamaProduk)}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(p.ID)} • ${escapeHtml(p.BentukSediaan)} (${escapeHtml(p.IsiKemasan)})</div>
+          </td>
+          <td>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--primary);">${escapeHtml(getJenisName(p.IDKategoriJenis))}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(getManfaatText(p.IDKategoriManfaat))}</div>
+          </td>
+          <td style="font-weight:800;color:var(--deep-green);white-space:nowrap;">${formatRupiah(p.Harga)}</td>
+          <td>
+            <button
+              type="button"
+              class="status-pill ${p.StatusTampil === 'Tampil' ? 'tampil' : 'sembunyikan'}"
+              onclick="toggleProductVisibility('${p.ID}')"
+              title="Klik untuk mengubah visibilitas stok"
+            >
+              ${p.StatusTampil === 'Tampil' ? '● Tampil' : '○ Sembunyikan'}
+            </button>
+          </td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="openProductFormModal('${p.ID}')">Ubah</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.ID}')">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function handleAdminSearchInput(val) {
+      state.adminSearch = val;
+      const tbody = document.getElementById('adminProductTableBody');
+      if (tbody) {
+        tbody.innerHTML = renderAdminProductRows(getFilteredAdminProducts());
+      } else {
+        renderApp();
+      }
+    }
+
+    function renderAdminProducts() {
+      const filtered = getFilteredAdminProducts();
 
       return `
         <div class="panel-card">
@@ -2639,11 +3008,12 @@
             <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:260px;">
               <input
                 type="text"
+                id="adminSearchInput"
                 class="form-control"
                 style="flex:1;min-width:200px;"
                 placeholder="Cari ID, nama produk, atau kandungan..."
                 value="${escapeHtml(state.adminSearch)}"
-                oninput="state.adminSearch=this.value; renderApp();"
+                oninput="handleAdminSearchInput(this.value)"
               />
               <select class="form-control" onchange="state.adminStatusFilter=this.value; renderApp();">
                 <option value="ALL" ${state.adminStatusFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
@@ -2677,36 +3047,8 @@
                   <th style="text-align:right;">Aksi</th>
                 </tr>
               </thead>
-              <tbody>
-                ${filtered.length === 0 ? `
-                  <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">Belum ada data produk yang sesuai.</td></tr>
-                ` : filtered.map(p => `
-                  <tr>
-                    <td>
-                      <div style="font-weight:700;color:var(--text-main);">${escapeHtml(p.NamaProduk)}</div>
-                      <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(p.ID)} • ${escapeHtml(p.BentukSediaan)} (${escapeHtml(p.IsiKemasan)})</div>
-                    </td>
-                    <td>
-                      <div style="font-size:0.8rem;font-weight:600;color:var(--primary);">${escapeHtml(getJenisName(p.IDKategoriJenis))}</div>
-                      <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(getManfaatText(p.IDKategoriManfaat))}</div>
-                    </td>
-                    <td style="font-weight:700;white-space:nowrap;">${formatRupiah(p.Harga)}</td>
-                    <td>
-                      <button
-                        type="button"
-                        class="status-pill ${p.StatusTampil === 'Tampil' ? 'tampil' : 'sembunyikan'}"
-                        onclick="toggleProductVisibility('${p.ID}')"
-                        title="Klik untuk mengubah visibilitas stok"
-                      >
-                        ${p.StatusTampil === 'Tampil' ? '● Tampil' : '○ Sembunyikan'}
-                      </button>
-                    </td>
-                    <td style="text-align:right;white-space:nowrap;">
-                      <button type="button" class="btn btn-soft btn-sm" onclick="openProductFormModal('${p.ID}')">Ubah</button>
-                      <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.ID}')">Hapus</button>
-                    </td>
-                  </tr>
-                `).join('')}
+              <tbody id="adminProductTableBody">
+                ${renderAdminProductRows(filtered)}
               </tbody>
             </table>
           </div>
@@ -2950,7 +3292,6 @@
       let inQuotes = false;
       const cleanText = text.replace(/^\uFEFF/, '');
 
-      // Deteksi otomatis pemisah kolom (koma ',', titik koma ';', atau tab '\t')
       const firstLine = cleanText.split(/\r?\n/)[0] || '';
       const countComma = (firstLine.match(/,/g) || []).length;
       const countSemi = (firstLine.match(/;/g) || []).length;
@@ -3007,7 +3348,6 @@
 
     function parseHargaCsv(rawVal) {
       if (rawVal === undefined || rawVal === null || String(rawVal).trim() === '') return null;
-      // Hapus akhiran desimal .00 atau ,00 agar harga tidak berlipat 100x
       let cleaned = String(rawVal).trim().replace(/[.,]00$/, '');
       const digits = cleaned.replace(/[^\d]/g, '');
       return digits ? Number(digits) : null;
@@ -3017,14 +3357,12 @@
       const val = String(rawVal || '').trim();
       if (!val) return '';
       const lower = val.toLowerCase();
-      // Cek kecocokan berdasarkan ID atau NamaKategori (case-insensitive)
       let found = state.kategori.find(
         k => k.TipeKategori === tipe &&
           (k.ID.toLowerCase() === lower || k.NamaKategori.toLowerCase() === lower)
       );
       if (found) return found.ID;
 
-      // Jika belum ada di master kategori, otomatis tambahkan
       const prefix = tipe === 'Jenis' ? 'KAT-J' : 'KAT-M';
       const newId = prefix + String(Date.now() + Math.floor(Math.random() * 1000)).slice(-4);
       state.kategori.push({
@@ -3055,7 +3393,6 @@
 
         let updatedCount = 0;
         let addedCount = 0;
-        let kategoriChanged = false;
         const initialKatCount = state.kategori.length;
 
         for (let r = 1; r < rows.length; r++) {
@@ -3065,7 +3402,6 @@
           });
           if (!obj.namaproduk) continue;
 
-          // Ambil alias header yang umum dipakai di Excel/Google Sheets
           const rawJenis = obj.idkategorijenis ?? obj.kategorijenis ?? obj.jenis;
           const rawManfaat = obj.idkategorimanfaat ?? obj.kategorimanfaat;
           const rawHarga = obj.harga ?? obj.hargarp ?? obj.hargajual ?? obj.price;
@@ -3087,7 +3423,6 @@
                 .join(',')
             : undefined;
 
-          // Cocokkan produk lama berdasarkan ID atau NamaProduk
           let existingIdx = -1;
           if (obj.id) {
             existingIdx = state.produk.findIndex(p => p.ID === obj.id);
@@ -3143,8 +3478,7 @@
           }
         }
 
-        kategoriChanged = state.kategori.length !== initialKatCount;
-        if (kategoriChanged) saveKategori();
+        if (state.kategori.length !== initialKatCount) saveKategori();
         saveProduk();
         updateCompareUI();
         renderApp();
@@ -3174,7 +3508,7 @@
             ${jenisCats.map(k => `
               <div class="cat-list-item">
                 <div>
-                  <div style="font-weight:700;">${escapeHtml(k.NamaKategori)}</div>
+                  <div style="font-weight:700;color:var(--deep-green);">${escapeHtml(k.NamaKategori)}</div>
                   <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(k.ID)}</div>
                 </div>
                 <div style="display:flex;gap:6px;">
@@ -3196,7 +3530,7 @@
             ${manfaatCats.map(k => `
               <div class="cat-list-item">
                 <div>
-                  <div style="font-weight:700;">${escapeHtml(k.NamaKategori)}</div>
+                  <div style="font-weight:700;color:var(--deep-green);">${escapeHtml(k.NamaKategori)}</div>
                   <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(k.ID)}</div>
                 </div>
                 <div style="display:flex;gap:6px;">
@@ -3282,25 +3616,75 @@
     /**
      * M6. SIAP SALIN WA (Admin)
      */
+    function splitToBullets(text, mode = 'comma') {
+      if (!text || !String(text).trim()) return [];
+      const cleaned = String(text).trim();
+      const parts = mode === 'line'
+        ? cleaned.split(/\r?\n+/)
+        : cleaned.split(/\s*,\s*|\r?\n+/);
+      return parts.map(s => s.trim().replace(/^[•\-]\s*/, '')).filter(Boolean);
+    }
+
     function buildWaCopyText(p) {
       if (!p) return '';
       const lines = [
-        `*${p.NamaProduk}*`,
-        `• Kategori Jenis: ${getJenisName(p.IDKategoriJenis)}`,
-        `• Kategori Manfaat: ${getManfaatText(p.IDKategoriManfaat)}`,
-        `• Harga: *${formatRupiah(p.Harga)}*`,
-        `• Bentuk: ${p.BentukSediaan}`,
-        `• Kemasan & Isi: ${p.IsiKemasan}`,
-        `• Kandungan Utama: ${p.KandunganUtama}`
+        `*${String(p.NamaProduk || '').toUpperCase()}*`,
+        '',
+        `💰 *Harga: ${formatRupiahCompact(p.Harga)}*`
       ];
 
-      if (p.JenisEkstrak && p.JenisEkstrak.trim()) lines.push(`• Jenis Ekstrak: ${p.JenisEkstrak.trim()}`);
-      if (p.Manfaat && p.Manfaat.trim()) lines.push(`• Manfaat: ${p.Manfaat.trim()}`);
-      if (p.CocokUntuk && p.CocokUntuk.trim()) lines.push(`• Cocok Untuk: ${p.CocokUntuk.trim()}`);
-      if (p.Keunggulan && p.Keunggulan.trim()) lines.push(`• Keunggulan: ${p.Keunggulan.trim()}`);
-      lines.push(`• Cara Pakai: ${p.AturanPakai}`);
-      lines.push('');
-      lines.push('_NutriBest — Best Nutrition Just For You_');
+      if (p.Manfaat && p.Manfaat.trim()) {
+        lines.push('', p.Manfaat.trim());
+      }
+
+      const kandunganBullets = splitToBullets(p.KandunganUtama, 'comma');
+      if (p.JenisEkstrak && p.JenisEkstrak.trim()) {
+        kandunganBullets.push(`Menggunakan ${p.JenisEkstrak.trim()}`);
+      }
+      if (p.BentukSediaan && p.BentukSediaan.trim()) {
+        kandunganBullets.push(p.BentukSediaan.trim());
+      }
+      if (kandunganBullets.length) {
+        lines.push('', '*✨ Kandungan Utama*');
+        kandunganBullets.forEach(item => lines.push(`- ${item}`));
+      }
+
+      if (p.Manfaat && p.Manfaat.trim()) {
+        const manfaatItems = splitToBullets(p.Manfaat, 'comma').map(m => {
+          const cap = m.charAt(0).toUpperCase() + m.slice(1);
+          return cap.endsWith('.') ? cap : `${cap}.`;
+        });
+        if (manfaatItems.length) {
+          lines.push('', '*🌿 Manfaat*');
+          manfaatItems.forEach(item => lines.push(`- ${item}`));
+        }
+      }
+
+      lines.push('', '*📦 Informasi Produk*');
+      if (p.IsiKemasan && p.IsiKemasan.trim()) lines.push(`- Isi / Kemasan: ${p.IsiKemasan.trim()}`);
+      if (p.BentukSediaan && p.BentukSediaan.trim()) lines.push(`- Bentuk: ${p.BentukSediaan.trim()}`);
+      if (p.Keunggulan && p.Keunggulan.trim()) {
+        splitToBullets(p.Keunggulan, 'comma').forEach(k => {
+          const cap = k.charAt(0).toUpperCase() + k.slice(1);
+          lines.push(`- ${cap.endsWith('.') ? cap : `${cap}.`}`);
+        });
+      }
+
+      if (p.CocokUntuk && p.CocokUntuk.trim()) {
+        lines.push('', '*👤 Cocok Untuk*', p.CocokUntuk.trim());
+      }
+
+      if (p.AturanPakai && p.AturanPakai.trim()) {
+        lines.push('', '*💊 Aturan Konsumsi*', p.AturanPakai.trim());
+      }
+
+      lines.push(
+        '',
+        '━━━━━━━━━━━━━━',
+        '*NutriBest*',
+        '_Best Nutrition Just For You_'
+      );
+
       return lines.join('\n');
     }
 
@@ -3330,7 +3714,7 @@
               </div>
 
               ${selected ? `
-                <div style="background:var(--bg-main);padding:14px;border-radius:var(--radius-md);font-size:0.83rem;">
+                <div style="background:#FFFFFF;border:1px solid var(--border);padding:14px;border-radius:var(--radius-md);font-size:0.83rem;">
                   <div style="font-weight:700;margin-bottom:4px;">Status Stok Saat Ini:
                     <span style="color:${selected.StatusTampil === 'Tampil' ? 'var(--primary)' : 'var(--danger)'};">
                       ${selected.StatusTampil}
@@ -3505,6 +3889,16 @@
     window.onload = function () {
       loadState();
       renderApp();
+
+      // Buka otomatis modal detail produk jika diakses melalui link ?produk=ID
+      const params = new URLSearchParams(window.location.search);
+      const sharedProductId = params.get('produk');
+      if (sharedProductId) {
+        const found = state.produk.find(p => p.ID === sharedProductId);
+        if (found) {
+          openProductDetailModal(found.ID);
+        }
+      }
     };
   </script>
 </body>
