@@ -1,0 +1,3511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriBest — Best Nutrition Just For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #F8F9F4;
+      --bg-soft: #F1F4EA;
+      --bg-search: #F3F5EE;
+      --surface: #FFFFFF;
+      --surface-tint-sage: #EBF3E3;
+      --surface-tint-cream: #FDF4DC;
+      --surface-tint-blue: #E7F2F8;
+      --surface-tint-peach: #FBECE8;
+      --primary: #52732E;
+      --primary-hover: #435F24;
+      --primary-light: #6E9641;
+      --primary-soft: #DCE8CE;
+      --chart-soft: #B5CE95;
+      --chart-olive: #5E8B3E;
+      --chart-amber: #F2C94C;
+      --chart-coral: #EB7A6B;
+      --chart-lavender: #9B86BD;
+      --text-main: #1F291A;
+      --text-muted: #747E6E;
+      --text-light: #96A090;
+      --border: #E8EDE2;
+      --danger: #D65A47;
+      --danger-soft: #FBECE8;
+      --warning: #B8841E;
+      --shadow-sm: 0 6px 20px rgba(55, 75, 35, 0.04);
+      --shadow-md: 0 8px 24px rgba(55, 75, 35, 0.05);
+      --shadow-lg: 0 18px 42px rgba(31, 41, 26, 0.10);
+      --radius-sm: 14px;
+      --radius-md: 18px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(232, 240, 220, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 35%, rgba(232, 240, 220, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(253, 244, 220, 0.55) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Topbar & Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 249, 244, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232, 237, 226, 0.8);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-main);
+      background: var(--bg-soft);
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(82, 115, 46, 0.25);
+    }
+
+    .badge-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: inherit;
+      padding: 1px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .nav-pill:not(.active) .badge-count {
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 24px 0 88px;
+    }
+
+    /* Hero Banner (Screen 1 & 2 Aesthetic) */
+    .hero-card {
+      background: radial-gradient(circle at 85% 20%, #E8F0DC 0%, #FFFFFF 62%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 34px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      z-index: 1;
+    }
+
+    .hero-leaf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Screen 2 Daily Goal Ring Card Style */
+    .hero-goal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .hero-goal-text span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hero-goal-text strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin: 2px 0 8px;
+    }
+
+    .hero-progress-track {
+      width: 110px;
+      height: 7px;
+      background: var(--surface-tint-sage);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-ring-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-ring-wrap span {
+      position: absolute;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(82, 115, 46, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+      border-color: var(--primary-soft);
+    }
+
+    .btn-soft {
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+    }
+
+    .btn-soft:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.8rem;
+    }
+
+    .btn-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-search);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .btn-icon-circle:hover {
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+      border-color: var(--primary-soft);
+    }
+
+    /* Search & Filter Bar (Screen 2 & Screen 3 Style) */
+    .filter-section {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-search);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      transition: var(--transition);
+    }
+
+    .search-box:focus-within {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(82, 115, 46, 0.1);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-light);
+    }
+
+    .filter-group {
+      margin-top: 12px;
+    }
+
+    .filter-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pill-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .pill-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: var(--bg-search);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(82, 115, 46, 0.24);
+    }
+
+    /* Product Catalog Grid (Screen 3 "Fruits" Card Style) */
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .result-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-soft);
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 175px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at center, var(--surface-tint-sage) 0%, #F7F9F3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .product-thumb-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(82, 115, 46, 0.08);
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+      transform: scale(1.04);
+    }
+
+    .thumb-badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--primary);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+    }
+
+    .product-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--primary);
+    }
+
+    .product-meta {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .product-ingredient-preview {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-price {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .product-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Circular "+" Compare Button (Screen 3 bottom-right style) */
+    .circle-plus-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-search);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .circle-plus-btn:hover {
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+      border-color: var(--primary-soft);
+    }
+
+    .circle-plus-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(82, 115, 46, 0.25);
+    }
+
+    /* Floating Compare Bar */
+    .floating-compare {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 45;
+      max-width: calc(100vw - 24px);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .floating-compare-info {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .floating-compare-items {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .floating-dot {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Comparison View (M2) */
+    .compare-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .compare-selector-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .compare-slot-box {
+      background: var(--bg-search);
+      border: 1.5px dashed #C7D6BC;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .compare-slot-box label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .compare-slot-box select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.87rem;
+    }
+
+    .compare-table th:last-child,
+    .compare-table td:last-child {
+      border-right: none;
+    }
+
+    .compare-table tr:last-child td,
+    .compare-table tr:last-child th {
+      border-bottom: none;
+    }
+
+    .compare-table th {
+      width: 180px;
+      background: var(--bg-main);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .compare-prod-header {
+      text-align: center;
+    }
+
+    .compare-prod-img {
+      width: 92px;
+      height: 92px;
+      border-radius: var(--radius-md);
+      background: var(--surface-tint-sage);
+      margin: 0 auto 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compare-prod-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Admin Layout & Dashboard (Screens 4, 5, 6 Pastel & Chart Style) */
+    .admin-header-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .admin-tab {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .admin-tab:hover {
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+    }
+
+    .admin-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(82, 115, 46, 0.24);
+    }
+
+    /* 4 Signature Pastel Cards from Screen 2 ("Nutrition Today") */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .stat-card.sage { background: var(--surface-tint-sage); }
+    .stat-card.blue { background: var(--surface-tint-blue); }
+    .stat-card.peach { background: var(--surface-tint-peach); }
+    .stat-card.cream { background: var(--surface-tint-cream); }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .stat-info span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-info strong {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .chart-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .chart-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Bar Chart (Screen 5 "Statistics" Rounded Bars & Floating Pill Callout) */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 215px;
+      padding-top: 28px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar-col {
+      flex: 1;
+      max-width: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 7px;
+      transition: var(--transition);
+    }
+
+    .bar-col.peak .bar-val,
+    .bar-col:hover .bar-val {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(82, 115, 46, 0.25);
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 32px;
+      border-radius: 12px 12px 6px 6px;
+      background: var(--chart-soft);
+      transition: height 0.4s ease, background 0.2s ease;
+      min-height: 14px;
+    }
+
+    .bar-col.peak .bar-fill,
+    .bar-col:hover .bar-fill {
+      background: var(--primary);
+    }
+
+    .bar-label {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    /* Donut Chart (Screen 4 "Nutrition" Thick 4-Color Ring) */
+    .donut-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center strong {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .donut-center span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .donut-legend {
+      flex: 1;
+      min-width: 185px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Admin Data Table & Cards */
+    .panel-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    .data-table th {
+      background: var(--bg-main);
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .status-pill.tampil {
+      background: var(--surface-tint-sage);
+      color: var(--primary);
+    }
+
+    .status-pill.sembunyikan {
+      background: var(--surface-tint-peach);
+      color: var(--danger);
+    }
+
+    /* Category Grid (M5) */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .cat-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--bg-search);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    /* WhatsApp Copy Generator (M6) */
+    .wa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .wa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wa-preview-box {
+      background: var(--surface-tint-sage);
+      border: 1px solid var(--primary-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: var(--text-main);
+      min-height: 280px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 26, 0.45);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-box.sm {
+      max-width: 420px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* Detail Product Modal */
+    .detail-hero {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .detail-hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-goal-card {
+        display: none;
+      }
+      .floating-compare-items {
+        display: none;
+      }
+    }
+
+    .detail-img {
+      width: 100%;
+      height: 200px;
+      border-radius: var(--radius-md);
+      background: var(--surface-tint-sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .detail-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spec-item {
+      background: var(--bg-search);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .spec-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-item p {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 580px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    .form-control {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-search);
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .checkbox-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      background: var(--bg-search);
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill input {
+      accent-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 18px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .admin-corner-link {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .admin-corner-link:hover {
+      color: var(--primary);
+      background: var(--surface-tint-sage);
+    }
+
+    /* Empty State & Toast */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border);
+    }
+
+    .empty-state h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 84px;
+      right: 20px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" onclick="switchPublicView('catalog')" type="button">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <g transform="rotate(38 32 32)">
+              <rect x="8" y="19" width="48" height="26" rx="13" stroke="#008037" stroke-width="3.2" fill="none"/>
+              <line x1="32" y1="19" x2="32" y2="45" stroke="#008037" stroke-width="3"/>
+              <path d="M29.5 32C25.5 32 23 30 20 27" stroke="#008037" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M24.5 29.5C22.5 25.5 18 24 14.5 26C16 29.5 20 31.5 24.5 29.5Z" stroke="#008037" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+              <path d="M24.5 34C22.5 38 18 39.5 14.5 37.5C16 34 20 32 24.5 34Z" stroke="#008037" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+              <path d="M43 26.5C47 26.5 49.5 29 49.5 32.5" stroke="#008037" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>NutriBest</h1>
+          <span>Best Nutrition Just For You</span>
+        </div>
+      </button>
+
+      <nav class="nav-pills" id="publicNav">
+        <button type="button" class="nav-pill active" id="navCatalogBtn" onclick="switchPublicView('catalog')">
+          Katalog Produk
+        </button>
+        <button type="button" class="nav-pill" id="navCompareBtn" onclick="switchPublicView('compare')">
+          Perbandingan <span class="badge-count" id="navCompareCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="container" id="appRoot"></main>
+
+  <!-- Floating Comparison Bar -->
+  <div class="floating-compare hidden" id="floatingCompareBar">
+    <div class="floating-compare-info">
+      Bandingkan (<span id="floatCount">0</span>/3)
+    </div>
+    <div class="floating-compare-items" id="floatItems"></div>
+    <button type="button" class="btn btn-primary btn-sm" onclick="switchPublicView('compare')">
+      Lihat Tabel
+    </button>
+    <button type="button" class="btn-icon-circle" style="width:28px;height:28px;background:rgba(255,255,255,0.15);border:none;color:#fff;" onclick="clearCompare()" title="Reset pilihan">
+      ✕
+    </button>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalRoot"></div>
+
+  <!-- Toast Container -->
+  <div id="toastRoot"></div>
+
+  <!-- Footer with Corner Admin Access -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>NutriBest</strong> — Best Nutrition Just For You
+      </div>
+      <a href="#admin" class="admin-corner-link" id="adminCornerLink" onclick="handleAdminLinkClick(event)">Admin</a>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * KONFIGURASI DASAR APLIKASI NUTRIBEST (GITHUB PAGES)
+     */
+    const DEFAULT_CONFIG = {
+      whatsappNumber: '6281234567890', // Nomor tujuan WhatsApp NutriBest (format 62...)
+      sheetProdukCsvUrl: '',           // Opsional: URL CSV Google Sheets (Publish to web) untuk tab Produk
+      sheetKategoriCsvUrl: ''          // Opsional: URL CSV Google Sheets (Publish to web) untuk tab Kategori
+    };
+
+    const STORAGE_KEYS = {
+      PRODUK: 'nutribest_v2_produk',
+      KATEGORI: 'nutribest_v2_kategori',
+      PENGGUNA: 'nutribest_v2_pengguna',
+      CONFIG: 'nutribest_v2_config',
+      SESSION: 'nutribest_v2_session',
+      COMPARE: 'nutribest_v2_compare'
+    };
+
+    // Data Awal Kategori (Sheet: Kategori)
+    const INITIAL_KATEGORI = [
+      { ID: 'KAT-J01', Dibuat: '2026-12-01 08:00:00', TipeKategori: 'Jenis', NamaKategori: 'Probiotik' },
+      { ID: 'KAT-J02', Dibuat: '2026-12-01 08:05:00', TipeKategori: 'Jenis', NamaKategori: 'Collagen' },
+      { ID: 'KAT-J03', Dibuat: '2026-12-01 08:10:00', TipeKategori: 'Jenis', NamaKategori: 'Vitamin & Mineral' },
+      { ID: 'KAT-J04', Dibuat: '2026-12-01 08:15:00', TipeKategori: 'Jenis', NamaKategori: 'Omega & Krill Oil' },
+      { ID: 'KAT-M01', Dibuat: '2026-12-01 08:20:00', TipeKategori: 'Manfaat', NamaKategori: 'Kesehatan Pencernaan' },
+      { ID: 'KAT-M02', Dibuat: '2026-12-01 08:25:00', TipeKategori: 'Manfaat', NamaKategori: 'Kesehatan Kulit' },
+      { ID: 'KAT-M03', Dibuat: '2026-12-01 08:30:00', TipeKategori: 'Manfaat', NamaKategori: 'Kesehatan Tulang & Sendi' },
+      { ID: 'KAT-M04', Dibuat: '2026-12-01 08:35:00', TipeKategori: 'Manfaat', NamaKategori: 'Imunitas & Energi' },
+      { ID: 'KAT-M05', Dibuat: '2026-12-01 08:40:00', TipeKategori: 'Manfaat', NamaKategori: 'Kesehatan Jantung & Otak' }
+    ];
+
+    // Data Awal Produk (Sheet: Produk)
+    const INITIAL_PRODUK = [
+      {
+        ID: 'PRD-001',
+        Dibuat: '2026-12-02 09:00:00',
+        NamaProduk: 'LactoBif 30 Billion CFU Probiotics',
+        IDKategoriJenis: 'KAT-J01',
+        IDKategoriManfaat: 'KAT-M01,KAT-M04',
+        Harga: 345000,
+        URLFoto: '',
+        BentukSediaan: 'Kapsul Nabati (Veggie Caps)',
+        IsiKemasan: 'Box 60 Kapsul (Blister Foil)',
+        KandunganUtama: '8 Strain Probiotik Aktif (Lactobacillus & Bifidobacterium) 30 Miliar CFU',
+        JenisEkstrak: 'Strain Probiotik Tahan Asam Lambung (Danisco FloraFIT)',
+        Manfaat: 'Menyeimbangkan mikrobioma usus, meredakan kembung, melancarkan pencernaan, dan memperkuat daya tahan tubuh harian.',
+        CocokUntuk: 'Dewasa dengan pencernaan sensitif, sering kembung, atau pasca konsumsi antibiotik',
+        Keunggulan: 'Dikemas dalam blister foil ganda sehingga stabil di suhu ruang tanpa wajib kulkas, bebas susu dan gluten.',
+        AturanPakai: '1 kapsul per hari setelah makan atau sesuai anjuran tenaga kesehatan.',
+        StatusTampil: 'Tampil'
+      },
+      {
+        ID: 'PRD-002',
+        Dibuat: '2026-12-02 09:15:00',
+        NamaProduk: 'Hydrolyzed Marine Collagen Peptides + Hyaluronic',
+        IDKategoriJenis: 'KAT-J02',
+        IDKategoriManfaat: 'KAT-M02,KAT-M03',
+        Harga: 410000,
+        URLFoto: '',
+        BentukSediaan: 'Bubuk (Unflavored Powder)',
+        IsiKemasan: 'Pouch 200 Gram (40 Sajian)',
+        KandunganUtama: 'Hydrolyzed Marine Collagen Tipe I & III 5.000 mg, Hyaluronic Acid 60 mg, Vitamin C 90 mg',
+        JenisEkstrak: 'Enzymatic Hydrolyzed Fish Collagen (Berat Molekul Rendah 2.000 Dalton)',
+        Manfaat: 'Menjaga elastisitas dan kelembapan kulit, membantu menyamarkan garis halus, serta menutrisi sendi dan kekuatan kuku.',
+        CocokUntuk: 'Pria dan wanita usia 25 tahun ke atas yang ingin merawat kekencangan kulit dan kesehatan sendi',
+        Keunggulan: 'Mudah larut di air dingin maupun hangat tanpa bau amis, tanpa tambahan gula atau pemanis buatan.',
+        AturanPakai: 'Campurkan 1 sendok takar (5 g) ke dalam 200 ml air, jus, atau kopi setiap pagi.',
+        StatusTampil: 'Tampil'
+      },
+      {
+        ID: 'PRD-003',
+        Dibuat: '2026-12-02 09:30:00',
+        NamaProduk: 'Vitamin D3 5000 IU + K2 MK-7 Synergy',
+        IDKategoriJenis: 'KAT-J03',
+        IDKategoriManfaat: 'KAT-M03,KAT-M04',
+        Harga: 265000,
+        URLFoto: '',
+        BentukSediaan: 'Softgel',
+        IsiKemasan: 'Botol 60 Softgel',
+        KandunganUtama: 'Vitamin D3 (Cholecalciferol) 5000 IU (125 mcg), Vitamin K2 (Menaquinone-7) 100 mcg',
+        JenisEkstrak: 'Natural Lanolin D3 & Fermented Chickpea MK-7 dalam Extra Virgin Olive Oil',
+        Manfaat: 'Memaksimalkan penyerapan kalsium ke tulang dan gigi, menjaga kepadatan tulang, serta mendukung respons imun optimal.',
+        CocokUntuk: 'Pekerja dalam ruangan yang jarang terpapar sinar matahari pagi dan lansia',
+        Keunggulan: 'Kombinasi sinergis D3 + K2 mencegah penumpukan kalsium di pembuluh darah, basis minyak zaitun untuk serapan tinggi.',
+        AturanPakai: '1 softgel sehari sekali sesudah makan makanan yang mengandung lemak sehat.',
+        StatusTampil: 'Tampil'
+      },
+      {
+        ID: 'PRD-004',
+        Dibuat: '2026-12-02 09:45:00',
+        NamaProduk: 'Pure Antarctic Red Krill Oil 1000 mg',
+        IDKategoriJenis: 'KAT-J04',
+        IDKategoriManfaat: 'KAT-M05,KAT-M03',
+        Harga: 390000,
+        URLFoto: '',
+        BentukSediaan: 'Softgel',
+        IsiKemasan: 'Botol 60 Softgel',
+        KandunganUtama: 'Antarctic Krill Oil 1000 mg (EPA 150 mg, DHA 90 mg, Phospholipids 400 mg, Astaxanthin 1.2 mg)',
+        JenisEkstrak: 'Superba2 Pure Antarctic Krill Extract',
+        Manfaat: 'Mendukung kesehatan kardiovaskular, fungsi fokus otak, kenyamanan sendi, dan perlindungan antioksidan seluler.',
+        CocokUntuk: 'Dewasa aktif, pekerja dengan beban kognitif tinggi, serta yang kurang konsumsi ikan laut',
+        Keunggulan: 'Omega-3 terikat fosfolipid sehingga lebih mudah diserap tubuh dibanding minyak ikan biasa tanpa sendawa amis.',
+        AturanPakai: '1–2 softgel per hari bersama makanan utama.',
+        StatusTampil: 'Tampil'
+      },
+      {
+        ID: 'PRD-005',
+        Dibuat: '2026-12-02 10:00:00',
+        NamaProduk: 'Women’s Flora Probiotic 50 Billion + Cran-Max',
+        IDKategoriJenis: 'KAT-J01',
+        IDKategoriManfaat: 'KAT-M01,KAT-M04',
+        Harga: 425000,
+        URLFoto: '',
+        BentukSediaan: 'Kapsul',
+        IsiKemasan: 'Botol Kaca 30 Kapsul',
+        KandunganUtama: '16 Strain Probiotik Wanita 50 Miliar CFU, Ekstrak Cranberry Utuh (Cran-Max) 250 mg',
+        JenisEkstrak: 'Bio-Shield Concentrated Whole Cranberry Extract',
+        Manfaat: 'Mendukung keseimbangan flora alami kewanitaan, menjaga kesehatan saluran kemih, dan kenyamanan pencernaan.',
+        CocokUntuk: 'Wanita dewasa yang ingin menjaga kesehatan pencernaan dan area kewanitaan secara menyeluruh',
+        Keunggulan: 'Dilengkapi teknologi pelepasan bertahap Bio-Shield agar probiotik dan cranberry bekerja optimal.',
+        AturanPakai: '1 kapsul sehari sebelum atau sesudah makan.',
+        StatusTampil: 'Tampil'
+      },
+      {
+        ID: 'PRD-006',
+        Dibuat: '2026-12-02 10:15:00',
+        NamaProduk: 'Organic Liquid Probiotic Toddler Drops',
+        IDKategoriJenis: 'KAT-J01',
+        IDKategoriManfaat: 'KAT-M01',
+        Harga: 315000,
+        URLFoto: '',
+        BentukSediaan: 'Cair (Liquid Drops)',
+        IsiKemasan: 'Botol Pipet 30 mL',
+        KandunganUtama: '4 Strain Probiotik Anak Organik 1 Miliar CFU per sajian',
+        JenisEkstrak: 'Organic Olive Oil Suspension',
+        Manfaat: 'Membantu kenyamanan perut balita dan mendukung pembentukan sistem pencernaan sehat.',
+        CocokUntuk: 'Anak usia 1–3 tahun',
+        Keunggulan: 'Tersertifikasi organik, tanpa perasa buatan, mudah diteteskan ke susu atau makanan.',
+        AturanPakai: 'Teteskan 1 ml (sekitar 20 tetes) sekali sehari langsung atau dicampur minuman dingin/hangat.',
+        StatusTampil: 'Sembunyikan'
+      }
+    ];
+
+    // Data Awal Pengguna (Sheet: Pengguna)
+    const INITIAL_PENGGUNA = [
+      {
+        ID: 'USR-001',
+        Dibuat: '2026-12-01 07:30:00',
+        Username: 'admin',
+        Password: 'admin123',
+        NamaLengkap: 'Administrator NutriBest',
+        Role: 'Admin'
+      }
+    ];
+
+    /**
+     * STATE APLIKASI
+     */
+    const state = {
+      produk: [],
+      kategori: [],
+      pengguna: [],
+      config: { ...DEFAULT_CONFIG },
+      session: null,
+      viewMode: 'public',        // 'public' | 'admin'
+      publicTab: 'catalog',      // 'catalog' | 'compare'
+      adminTab: 'dashboard',     // 'dashboard' | 'produk' | 'kategori' | 'wa'
+      searchQuery: '',
+      selectedJenis: 'ALL',
+      selectedManfaat: 'ALL',
+      compareIds: [],
+      adminSearch: '',
+      adminStatusFilter: 'ALL',
+      waSelectedId: ''
+    };
+
+    /**
+     * INISIALISASI & PENYIMPANAN DATA
+     */
+    function loadState() {
+      const savedKategori = localStorage.getItem(STORAGE_KEYS.KATEGORI);
+      const savedProduk = localStorage.getItem(STORAGE_KEYS.PRODUK);
+      const savedPengguna = localStorage.getItem(STORAGE_KEYS.PENGGUNA);
+      const savedConfig = localStorage.getItem(STORAGE_KEYS.CONFIG);
+      const savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+      const savedCompare = localStorage.getItem(STORAGE_KEYS.COMPARE);
+
+      state.kategori = savedKategori ? JSON.parse(savedKategori) : [...INITIAL_KATEGORI];
+      state.produk = savedProduk ? JSON.parse(savedProduk) : [...INITIAL_PRODUK];
+      state.pengguna = savedPengguna ? JSON.parse(savedPengguna) : [...INITIAL_PENGGUNA];
+      state.config = savedConfig ? { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) } : { ...DEFAULT_CONFIG };
+      state.session = savedSession ? JSON.parse(savedSession) : null;
+      state.compareIds = savedCompare ? JSON.parse(savedCompare) : [];
+
+      if (!savedKategori) saveKategori();
+      if (!savedProduk) saveProduk();
+      if (!savedPengguna) savePengguna();
+
+      if (state.config.sheetKategoriCsvUrl || state.config.sheetProdukCsvUrl) {
+        syncFromGoogleSheets(true);
+      }
+    }
+
+    function saveProduk() {
+      localStorage.setItem(STORAGE_KEYS.PRODUK, JSON.stringify(state.produk));
+    }
+
+    function saveKategori() {
+      localStorage.setItem(STORAGE_KEYS.KATEGORI, JSON.stringify(state.kategori));
+    }
+
+    function savePengguna() {
+      localStorage.setItem(STORAGE_KEYS.PENGGUNA, JSON.stringify(state.pengguna));
+    }
+
+    function saveConfig() {
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
+    }
+
+    function saveCompare() {
+      localStorage.setItem(STORAGE_KEYS.COMPARE, JSON.stringify(state.compareIds));
+      updateCompareUI();
+    }
+
+    /**
+     * HELPER FORMATTING & RELASI DATA
+     */
+    function formatRupiah(angka) {
+      const num = Number(angka) || 0;
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function nowTimestamp() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function getJenisName(idJenis) {
+      if (!idJenis) return '-';
+      const found = state.kategori.find(k => k.ID === idJenis && k.TipeKategori === 'Jenis');
+      return found ? found.NamaKategori : idJenis;
+    }
+
+    function getManfaatList(idManfaatStr) {
+      if (!idManfaatStr) return [];
+      const ids = String(idManfaatStr).split(',').map(s => s.trim()).filter(Boolean);
+      return ids.map(id => {
+        const found = state.kategori.find(k => k.ID === id && k.TipeKategori === 'Manfaat');
+        return found ? found.NamaKategori : id;
+      });
+    }
+
+    function getManfaatText(idManfaatStr) {
+      const list = getManfaatList(idManfaatStr);
+      return list.length ? list.join(', ') : '-';
+    }
+
+    function displayOptional(val) {
+      return val && String(val).trim() !== '' ? escapeHtml(val) : '-';
+    }
+
+    function buildWhatsAppUrl(product) {
+      const phone = (state.config.whatsappNumber || DEFAULT_CONFIG.whatsappNumber).replace(/\D/g, '');
+      const text = `Halo NutriBest, saya tertarik dan ingin memesan produk berikut:\n\n*${product.NamaProduk}*\nHarga: ${formatRupiah(product.Harga)}\nKemasan: ${product.IsiKemasan}\n\nApakah stoknya tersedia?`;
+      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderProductVisual(product, size = 'card') {
+      const fallbackSvg = `
+        <svg width="${size === 'small' ? 42 : 66}" height="${size === 'small' ? 42 : 66}" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <rect x="25" y="12" width="30" height="10" rx="4" fill="#52732E"/>
+          <rect x="20" y="24" width="40" height="44" rx="11" fill="#FFFFFF" stroke="#B5CE95" stroke-width="2.5"/>
+          <rect x="26" y="34" width="28" height="22" rx="6" fill="#EBF3E3"/>
+          <path d="M40 49V41" stroke="#52732E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M40 43C40 39.5 42.8 37 46 37C46 40.5 43.2 43 40 43Z" fill="#6E9641"/>
+          <path d="M40 45C40 42.2 37.8 40 35 40C35 42.8 37.2 45 40 45Z" fill="#52732E"/>
+        </svg>
+      `;
+
+      if (product.URLFoto && product.URLFoto.trim() !== '') {
+        return `<img src="${escapeHtml(product.URLFoto)}" alt="${escapeHtml(product.NamaProduk)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                <div class="product-thumb-circle" style="display:none;">${fallbackSvg}</div>`;
+      }
+      return size === 'card'
+        ? `<div class="product-thumb-circle">${fallbackSvg}</div>`
+        : fallbackSvg;
+    }
+
+    function showToast(message) {
+      const root = document.getElementById('toastRoot');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = message;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 220);
+      }, 2600);
+    }
+
+    /**
+     * NAVIGASI & PERBANDINGAN
+     */
+    function switchPublicView(tab) {
+      state.viewMode = 'public';
+      state.publicTab = tab;
+      document.getElementById('publicNav').classList.remove('hidden');
+      document.getElementById('navCatalogBtn').classList.toggle('active', tab === 'catalog');
+      document.getElementById('navCompareBtn').classList.toggle('active', tab === 'compare');
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCompare(productId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.compareIds.indexOf(productId);
+      if (idx > -1) {
+        state.compareIds.splice(idx, 1);
+        showToast('Produk dihapus dari daftar perbandingan');
+      } else {
+        if (state.compareIds.length >= 3) {
+          showToast('Maksimal 3 produk dapat dibandingkan sekaligus');
+          return;
+        }
+        state.compareIds.push(productId);
+        showToast('Produk ditambahkan ke perbandingan');
+      }
+      saveCompare();
+      renderApp();
+    }
+
+    function clearCompare() {
+      state.compareIds = [];
+      saveCompare();
+      renderApp();
+    }
+
+    function updateCompareUI() {
+      const activeIds = new Set(state.produk.filter(p => p.StatusTampil === 'Tampil').map(p => p.ID));
+      state.compareIds = state.compareIds.filter(id => activeIds.has(id));
+
+      const count = state.compareIds.length;
+      document.getElementById('navCompareCount').textContent = count;
+      const bar = document.getElementById('floatingCompareBar');
+
+      if (state.viewMode === 'public' && state.publicTab === 'catalog' && count > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('floatCount').textContent = count;
+        const itemsHtml = state.compareIds.map(id => {
+          const p = state.produk.find(item => item.ID === id);
+          return p ? `<span class="floating-dot">${escapeHtml(p.NamaProduk)}</span>` : '';
+        }).join('');
+        document.getElementById('floatItems').innerHTML = itemsHtml;
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    /**
+     * RENDER KATALOG PUBLIK (M1)
+     */
+    function renderCatalogView() {
+      const visibleProducts = state.produk.filter(p => p.StatusTampil === 'Tampil');
+      const totalProducts = state.produk.length || 1;
+      const readyPct = Math.round((visibleProducts.length / totalProducts) * 100);
+      const jenisList = state.kategori.filter(k => k.TipeKategori === 'Jenis');
+      const manfaatList = state.kategori.filter(k => k.TipeKategori === 'Manfaat');
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = visibleProducts.filter(p => {
+        const matchQuery = !q ||
+          p.NamaProduk.toLowerCase().includes(q) ||
+          p.KandunganUtama.toLowerCase().includes(q);
+        const matchJenis = state.selectedJenis === 'ALL' || p.IDKategoriJenis === state.selectedJenis;
+        const pManfaatIds = String(p.IDKategoriManfaat || '').split(',').map(s => s.trim());
+        const matchManfaat = state.selectedManfaat === 'ALL' || pManfaatIds.includes(state.selectedManfaat);
+        return matchQuery && matchJenis && matchManfaat;
+      });
+
+      const ringRadius = 27;
+      const ringCirc = 2 * Math.PI * ringRadius;
+      const ringOffset = ringCirc * (1 - readyPct / 100);
+
+      return `
+        <section class="hero-card">
+          <div class="hero-content">
+            <div class="hero-leaf-badge">
+              <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
+                <g transform="rotate(38 32 32)">
+                  <rect x="8" y="19" width="48" height="26" rx="13" stroke="#008037" stroke-width="4" fill="none"/>
+                  <line x1="32" y1="19" x2="32" y2="45" stroke="#008037" stroke-width="3.6"/>
+                  <path d="M24.5 29.5C22.5 25.5 18 24 14.5 26C16 29.5 20 31.5 24.5 29.5Z" stroke="#008037" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+                  <path d="M24.5 34C22.5 38 18 39.5 14.5 37.5C16 34 20 32 24.5 34Z" stroke="#008037" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
+                  <path d="M43 26.5C47 26.5 49.5 29 49.5 32.5" stroke="#008037" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <span>NutriBest Wellness Catalog</span>
+            </div>
+            <h2 class="hero-title">Nutrisi Tepat untuk Hidup Lebih Sehat</h2>
+            <p class="hero-subtitle">
+              Pilih suplemen harian berdasarkan jenis dan manfaat kesehatan, bandingkan hingga 3 produk berdampingan, dan pesan langsung via WhatsApp.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" onclick="document.getElementById('catalogSearchInput').focus()">
+                Jelajahi Katalog →
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="switchPublicView('compare')">
+                Bandingkan (${state.compareIds.length}/3)
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-goal-card">
+            <div class="hero-goal-text">
+              <span>Ketersediaan Katalog</span>
+              <strong>${visibleProducts.length} Produk</strong>
+              <div class="hero-progress-track">
+                <div class="hero-progress-fill" style="width:${readyPct}%;"></div>
+              </div>
+            </div>
+            <div class="hero-ring-wrap">
+              <svg width="68" height="68" viewBox="0 0 68 68" style="transform:rotate(-90deg);">
+                <circle cx="34" cy="34" r="${ringRadius}" fill="transparent" stroke="#EBF3E3" stroke-width="7"/>
+                <circle cx="34" cy="34" r="${ringRadius}" fill="transparent" stroke="#52732E" stroke-width="7" stroke-linecap="round" stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOffset}"/>
+              </svg>
+              <span>${readyPct}%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="filter-section">
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#747E6E" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20L16.5 16.5" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="text"
+                id="catalogSearchInput"
+                placeholder="Cari nama suplemen atau kandungan utama (misal: Probiotik, Collagen, D3)..."
+                value="${escapeHtml(state.searchQuery)}"
+                oninput="handleSearchInput(this.value)"
+              />
+              ${state.searchQuery ? `<button type="button" onclick="handleSearchInput('')" style="color:#96A090;font-weight:700;">✕</button>` : ''}
+            </div>
+            ${(state.searchQuery || state.selectedJenis !== 'ALL' || state.selectedManfaat !== 'ALL') ? `
+              <button type="button" class="btn btn-soft btn-sm" onclick="resetCatalogFilters()">Reset</button>
+            ` : ''}
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Kategori Jenis</span>
+            <div class="pill-scroll">
+              <button type="button" class="filter-pill ${state.selectedJenis === 'ALL' ? 'active' : ''}" onclick="setJenisFilter('ALL')">Semua</button>
+              ${jenisList.map(k => `
+                <button type="button" class="filter-pill ${state.selectedJenis === k.ID ? 'active' : ''}" onclick="setJenisFilter('${k.ID}')">
+                  ${escapeHtml(k.NamaKategori)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Kategori Manfaat</span>
+            <div class="pill-scroll">
+              <button type="button" class="filter-pill ${state.selectedManfaat === 'ALL' ? 'active' : ''}" onclick="setManfaatFilter('ALL')">Semua</button>
+              ${manfaatList.map(k => `
+                <button type="button" class="filter-pill ${state.selectedManfaat === k.ID ? 'active' : ''}" onclick="setManfaatFilter('${k.ID}')">
+                  ${escapeHtml(k.NamaKategori)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="catalog-header">
+            <h3 class="section-title">Etalase Produk NutriBest</h3>
+            <span class="result-meta">Menampilkan ${filtered.length} dari ${visibleProducts.length} produk</span>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <h3>Produk tidak ditemukan</h3>
+              <p>Coba ubah kata kunci pencarian atau pilih kategori jenis dan manfaat lainnya.</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="resetCatalogFilters()">Tampilkan Semua Produk</button>
+            </div>
+          ` : `
+            <div class="product-grid">
+              ${filtered.map(p => {
+                const isCompared = state.compareIds.includes(p.ID);
+                const jenisName = getJenisName(p.IDKategoriJenis);
+                const manfaatTags = getManfaatList(p.IDKategoriManfaat);
+                return `
+                  <article class="product-card">
+                    <div class="product-thumb" onclick="openProductDetailModal('${p.ID}')">
+                      ${jenisName !== '-' ? `<span class="thumb-badge-top">${escapeHtml(jenisName)}</span>` : ''}
+                      ${renderProductVisual(p)}
+                    </div>
+
+                    <div class="product-tags">
+                      ${manfaatTags.map(m => `<span class="tag-chip">${escapeHtml(m)}</span>`).join('')}
+                    </div>
+
+                    <div class="product-title-row">
+                      <h4 class="product-title" onclick="openProductDetailModal('${p.ID}')">${escapeHtml(p.NamaProduk)}</h4>
+                      <button
+                        type="button"
+                        class="circle-plus-btn ${isCompared ? 'active' : ''}"
+                        onclick="toggleCompare('${p.ID}', event)"
+                        title="${isCompared ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}"
+                      >
+                        ${isCompared ? '✓' : '+'}
+                      </button>
+                    </div>
+
+                    <div class="product-meta">${escapeHtml(p.BentukSediaan)} • ${escapeHtml(p.IsiKemasan)}</div>
+                    <p class="product-ingredient-preview">${escapeHtml(p.KandunganUtama)}</p>
+
+                    <div class="product-footer">
+                      <div class="product-price">${formatRupiah(p.Harga)}</div>
+                      <div class="product-card-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="openProductDetailModal('${p.ID}')">
+                          Detail
+                        </button>
+                        <a href="${buildWhatsAppUrl(p)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                          Pesan
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      renderApp();
+      const input = document.getElementById('catalogSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setJenisFilter(id) {
+      state.selectedJenis = id;
+      renderApp();
+    }
+
+    function setManfaatFilter(id) {
+      state.selectedManfaat = id;
+      renderApp();
+    }
+
+    function resetCatalogFilters() {
+      state.searchQuery = '';
+      state.selectedJenis = 'ALL';
+      state.selectedManfaat = 'ALL';
+      renderApp();
+    }
+
+    /**
+     * MODAL DETAIL PRODUK (M1-F3 & M1-F4)
+     */
+    function openProductDetailModal(productId) {
+      const p = state.produk.find(item => item.ID === productId);
+      if (!p) return;
+      const isCompared = state.compareIds.includes(p.ID);
+
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+          <div class="modal-box">
+            <div class="modal-header">
+              <div>
+                <div class="product-tags" style="margin-bottom:6px;">
+                  ${getJenisName(p.IDKategoriJenis) !== '-' ? `<span class="tag-chip">${escapeHtml(getJenisName(p.IDKategoriJenis))}</span>` : ''}
+                  ${getManfaatList(p.IDKategoriManfaat).map(m => `<span class="tag-chip">${escapeHtml(m)}</span>`).join('')}
+                </div>
+                <h2>${escapeHtml(p.NamaProduk)}</h2>
+              </div>
+              <button type="button" class="btn-icon-circle" onclick="closeModal()">✕</button>
+            </div>
+
+            <div class="detail-hero">
+              <div class="detail-img">${renderProductVisual(p)}</div>
+              <div>
+                <div style="font-size:1.55rem;font-weight:800;color:var(--primary);margin-bottom:6px;">
+                  ${formatRupiah(p.Harga)}
+                </div>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">
+                  ${escapeHtml(p.BentukSediaan)} • ${escapeHtml(p.IsiKemasan)}
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <a href="${buildWhatsAppUrl(p)}" target="_blank" rel="noopener" class="btn btn-primary">
+                    Pesan via WhatsApp
+                  </a>
+                  <button type="button" class="btn btn-secondary" onclick="toggleCompare('${p.ID}'); openProductDetailModal('${p.ID}');">
+                    ${isCompared ? '✓ Dalam Perbandingan' : '+ Bandingkan Produk'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span>Kategori Jenis</span>
+                <p>${escapeHtml(getJenisName(p.IDKategoriJenis))}</p>
+              </div>
+              <div class="spec-item">
+                <span>Kategori Manfaat</span>
+                <p>${escapeHtml(getManfaatText(p.IDKategoriManfaat))}</p>
+              </div>
+              <div class="spec-item">
+                <span>Bentuk Sediaan</span>
+                <p>${escapeHtml(p.BentukSediaan)}</p>
+              </div>
+              <div class="spec-item">
+                <span>Kemasan & Isi</span>
+                <p>${escapeHtml(p.IsiKemasan)}</p>
+              </div>
+              <div class="spec-item full">
+                <span>Kandungan Utama</span>
+                <p>${escapeHtml(p.KandunganUtama)}</p>
+              </div>
+              <div class="spec-item full">
+                <span>Jenis Ekstrak</span>
+                <p>${displayOptional(p.JenisEkstrak)}</p>
+              </div>
+              <div class="spec-item full">
+                <span>Manfaat</span>
+                <p>${displayOptional(p.Manfaat)}</p>
+              </div>
+              <div class="spec-item">
+                <span>Cocok Untuk</span>
+                <p>${displayOptional(p.CocokUntuk)}</p>
+              </div>
+              <div class="spec-item">
+                <span>Keunggulan</span>
+                <p>${displayOptional(p.Keunggulan)}</p>
+              </div>
+              <div class="spec-item full" style="background:var(--surface-tint-sage);">
+                <span>Cara Pakai / Aturan Konsumsi</span>
+                <p style="font-weight:600;">${escapeHtml(p.AturanPakai)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * RENDER PERBANDINGAN PRODUK (M2)
+     */
+    function renderCompareView() {
+      const visibleProducts = state.produk.filter(p => p.StatusTampil === 'Tampil');
+      const selectedProducts = state.compareIds
+        .map(id => visibleProducts.find(p => p.ID === id))
+        .filter(Boolean);
+
+      const slots = [0, 1, 2];
+
+      return `
+        <section class="compare-panel">
+          <div class="catalog-header">
+            <div>
+              <h2 class="section-title">Perbandingan Spesifikasi Produk</h2>
+              <p class="result-meta">Pilih minimal 2 dan maksimal 3 produk aktif dari katalog untuk dibandingkan berdampingan.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              ${selectedProducts.length > 0 ? `<button type="button" class="btn btn-soft btn-sm" onclick="clearCompare()">Hapus Semua Pilihan</button>` : ''}
+              <button type="button" class="btn btn-secondary btn-sm" onclick="switchPublicView('catalog')">← Kembali ke Katalog</button>
+            </div>
+          </div>
+
+          <div class="compare-selector-bar">
+            ${slots.map(idx => {
+              const currentId = state.compareIds[idx] || '';
+              return `
+                <div class="compare-slot-box">
+                  <label>Slot Produk ${idx + 1} ${idx < 2 ? '(Minimal 2)' : '(Opsional)'}</label>
+                  <select onchange="setCompareSlot(${idx}, this.value)">
+                    <option value="">-- Pilih Produk Suplemen --</option>
+                    ${visibleProducts.map(p => {
+                      const alreadyElsewhere = state.compareIds.includes(p.ID) && p.ID !== currentId;
+                      return `<option value="${p.ID}" ${p.ID === currentId ? 'selected' : ''} ${alreadyElsewhere ? 'disabled' : ''}>
+                        ${escapeHtml(p.NamaProduk)} (${formatRupiah(p.Harga)})
+                      </option>`;
+                    }).join('')}
+                  </select>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${selectedProducts.length < 2 ? `
+            <div class="empty-state">
+              <h3>Pilih Minimal 2 Produk untuk Memulai Perbandingan</h3>
+              <p>Gunakan dropdown slot di atas atau klik tombol <strong>+</strong> pada kartu produk di halaman Katalog Produk.</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchPublicView('catalog')">Pilih Produk dari Katalog</button>
+            </div>
+          ` : `
+            <div class="compare-table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Spesifikasi</th>
+                    ${selectedProducts.map((p, idx) => `
+                      <td class="compare-prod-header">
+                        <div class="compare-prod-img">${renderProductVisual(p, 'small')}</div>
+                        <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">${escapeHtml(p.NamaProduk)}</div>
+                        <div style="display:flex;justify-content:center;gap:6px;margin-top:8px;">
+                          <a href="${buildWhatsAppUrl(p)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Pesan WA</a>
+                          <button type="button" class="btn btn-danger btn-sm" onclick="removeCompareSlot(${idx})">Hapus</button>
+                        </div>
+                      </td>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>Harga</th>
+                    ${selectedProducts.map(p => `<td style="font-weight:800;color:var(--primary);font-size:1rem;">${formatRupiah(p.Harga)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Kategori Jenis</th>
+                    ${selectedProducts.map(p => `<td>${escapeHtml(getJenisName(p.IDKategoriJenis))}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Kategori Manfaat</th>
+                    ${selectedProducts.map(p => `<td>${escapeHtml(getManfaatText(p.IDKategoriManfaat))}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Bentuk Sediaan</th>
+                    ${selectedProducts.map(p => `<td>${escapeHtml(p.BentukSediaan)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Kemasan & Isi</th>
+                    ${selectedProducts.map(p => `<td>${escapeHtml(p.IsiKemasan)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Kandungan Utama</th>
+                    ${selectedProducts.map(p => `<td>${escapeHtml(p.KandunganUtama)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Jenis Ekstrak</th>
+                    ${selectedProducts.map(p => `<td>${displayOptional(p.JenisEkstrak)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Manfaat</th>
+                    ${selectedProducts.map(p => `<td>${displayOptional(p.Manfaat)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Cocok Untuk</th>
+                    ${selectedProducts.map(p => `<td>${displayOptional(p.CocokUntuk)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Keunggulan</th>
+                    ${selectedProducts.map(p => `<td>${displayOptional(p.Keunggulan)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <th>Cara Pakai</th>
+                    ${selectedProducts.map(p => `<td style="font-weight:600;">${escapeHtml(p.AturanPakai)}</td>`).join('')}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function setCompareSlot(slotIndex, productId) {
+      const next = [...state.compareIds];
+      if (!productId) {
+        next.splice(slotIndex, 1);
+      } else {
+        if (slotIndex < next.length) {
+          next[slotIndex] = productId;
+        } else {
+          next.push(productId);
+        }
+      }
+      state.compareIds = [...new Set(next)].slice(0, 3);
+      saveCompare();
+      renderApp();
+    }
+
+    function removeCompareSlot(slotIndex) {
+      state.compareIds.splice(slotIndex, 1);
+      saveCompare();
+      renderApp();
+    }
+
+    /**
+     * AUTENTIKASI ADMIN (LOGIN & SESSION)
+     */
+    function handleAdminLinkClick(event) {
+      event.preventDefault();
+      if (state.session) {
+        state.viewMode = 'admin';
+        document.getElementById('publicNav').classList.add('hidden');
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+          <div class="modal-box sm">
+            <div class="modal-header">
+              <div>
+                <h2>Login Admin NutriBest</h2>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Masuk untuk mengelola katalog produk, stok, dan kategori.</p>
+              </div>
+              <button type="button" class="btn-icon-circle" onclick="closeModal()">✕</button>
+            </div>
+
+            <form onsubmit="submitAdminLogin(event)" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" class="form-control" placeholder="admin" required autofocus />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required />
+              </div>
+              <div id="loginErrorMsg" style="font-size:0.8rem;color:var(--danger);font-weight:600;" class="hidden"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Masuk ke Panel Admin</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const user = state.pengguna.find(u => u.Username === username && u.Password === password);
+
+      if (!user) {
+        const err = document.getElementById('loginErrorMsg');
+        err.textContent = 'Username atau password tidak sesuai.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      state.session = { ID: user.ID, Username: user.Username, NamaLengkap: user.NamaLengkap, Role: user.Role };
+      sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+      closeModal();
+      state.viewMode = 'admin';
+      state.adminTab = 'dashboard';
+      document.getElementById('publicNav').classList.add('hidden');
+      showToast(`Selamat datang, ${user.NamaLengkap}`);
+      renderApp();
+    }
+
+    function logoutAdmin() {
+      state.session = null;
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      switchPublicView('catalog');
+      showToast('Anda telah keluar dari mode Admin');
+    }
+
+    /**
+     * PANEL ADMIN (M3, M4, M5, M6)
+     */
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      renderApp();
+    }
+
+    function renderAdminView() {
+      if (!state.session) {
+        switchPublicView('catalog');
+        return '';
+      }
+
+      return `
+        <div class="admin-header-card">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;">
+              Panel Manajemen Admin
+            </div>
+            <h2 style="font-size:1.3rem;font-weight:800;margin-top:2px;">Halo, ${escapeHtml(state.session.NamaLengkap)}</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="openSettingsModal()">⚙ Konfigurasi WA & Sheets</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchPublicView('catalog')">Lihat Katalog Publik</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="logoutAdmin()">Keluar</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab ${state.adminTab === 'dashboard' ? 'active' : ''}" onclick="switchAdminTab('dashboard')">M3. Dashboard Admin</button>
+          <button type="button" class="admin-tab ${state.adminTab === 'produk' ? 'active' : ''}" onclick="switchAdminTab('produk')">M4. Manajemen Produk</button>
+          <button type="button" class="admin-tab ${state.adminTab === 'kategori' ? 'active' : ''}" onclick="switchAdminTab('kategori')">M5. Manajemen Kategori</button>
+          <button type="button" class="admin-tab ${state.adminTab === 'wa' ? 'active' : ''}" onclick="switchAdminTab('wa')">M6. Siap Salin WA</button>
+        </div>
+
+        ${state.adminTab === 'dashboard' ? renderAdminDashboard() : ''}
+        ${state.adminTab === 'produk' ? renderAdminProducts() : ''}
+        ${state.adminTab === 'kategori' ? renderAdminCategories() : ''}
+        ${state.adminTab === 'wa' ? renderAdminWaGenerator() : ''}
+      `;
+    }
+
+    /**
+     * M3. DASHBOARD ADMIN (Statistik & Grafik)
+     */
+    function renderAdminDashboard() {
+      const totalProduk = state.produk.length;
+      const produkTampil = state.produk.filter(p => p.StatusTampil === 'Tampil').length;
+      const produkSembunyi = state.produk.filter(p => p.StatusTampil !== 'Tampil').length;
+      const totalKategori = state.kategori.length;
+
+      const jenisCats = state.kategori.filter(k => k.TipeKategori === 'Jenis');
+      const jenisCounts = jenisCats.map(k => ({
+        name: k.NamaKategori,
+        count: state.produk.filter(p => p.IDKategoriJenis === k.ID).length
+      }));
+      const maxJenis = Math.max(1, ...jenisCounts.map(i => i.count));
+
+      const manfaatCats = state.kategori.filter(k => k.TipeKategori === 'Manfaat');
+      const palette = ['#5E8B3E', '#F2C94C', '#EB7A6B', '#9B86BD', '#6BA5B8'];
+      const manfaatCounts = manfaatCats.map((k, idx) => ({
+        name: k.NamaKategori,
+        count: state.produk.filter(p => String(p.IDKategoriManfaat || '').split(',').map(s => s.trim()).includes(k.ID)).length,
+        color: palette[idx % palette.length]
+      }));
+      const totalManfaatLinks = manfaatCounts.reduce((acc, i) => acc + i.count, 0) || 1;
+
+      let cumulativePercent = 0;
+      const radius = 64;
+      const circumference = 2 * Math.PI * radius;
+      const donutSegments = manfaatCounts.map(item => {
+        const pct = item.count / totalManfaatLinks;
+        const dashArray = `${pct * circumference} ${circumference}`;
+        const dashOffset = -cumulativePercent * circumference;
+        cumulativePercent += pct;
+        return `<circle cx="88" cy="88" r="${radius}" fill="transparent" stroke="${item.color}" stroke-width="24" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" />`;
+      }).join('');
+
+      return `
+        <div class="stats-grid">
+          <div class="stat-card sage">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>Total Produk</span>
+              <strong>${totalProduk}</strong>
+            </div>
+          </div>
+
+          <div class="stat-card blue">
+            <div class="stat-icon" style="color:#3B7A9E;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>Produk Tampil (Tersedia)</span>
+              <strong>${produkTampil}</strong>
+            </div>
+          </div>
+
+          <div class="stat-card peach">
+            <div class="stat-icon" style="color:var(--danger);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>Disembunyikan (Kosong)</span>
+              <strong>${produkSembunyi}</strong>
+            </div>
+          </div>
+
+          <div class="stat-card cream">
+            <div class="stat-icon" style="color:var(--warning);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div class="stat-info">
+              <span>Total Kategori</span>
+              <strong>${totalKategori}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Sebaran Produk per Kategori Jenis</h3>
+            <p>Distribusi jumlah item berdasarkan bentuk/jenis suplemen</p>
+            <div class="bar-chart">
+              ${jenisCounts.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Belum ada kategori jenis.</p>' :
+                jenisCounts.map(item => {
+                  const pct = Math.round((item.count / maxJenis) * 100);
+                  const isPeak = item.count === maxJenis && item.count > 0;
+                  return `
+                    <div class="bar-col ${isPeak ? 'peak' : ''}">
+                      <span class="bar-val">${item.count}</span>
+                      <div class="bar-fill" style="height:${Math.max(12, pct)}%;"></div>
+                      <span class="bar-label">${escapeHtml(item.name)}</span>
+                    </div>
+                  `;
+                }).join('')
+              }
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>Sebaran Produk per Kategori Manfaat</h3>
+            <p>Proporsi fokus manfaat kesehatan di seluruh katalog</p>
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg width="176" height="176" viewBox="0 0 176 176" style="transform:rotate(-90deg);">
+                  <circle cx="88" cy="88" r="${radius}" fill="transparent" stroke="#F1F4EA" stroke-width="24"/>
+                  ${donutSegments}
+                </svg>
+                <div class="donut-center">
+                  <strong>${totalProduk}</strong>
+                  <span>Produk</span>
+                </div>
+              </div>
+              <div class="donut-legend">
+                ${manfaatCounts.map(item => `
+                  <div class="legend-item">
+                    <div class="legend-left">
+                      <span class="legend-dot" style="background:${item.color};"></span>
+                      <span>${escapeHtml(item.name)}</span>
+                    </div>
+                    <strong>${item.count}</strong>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * M4. MANAJEMEN PRODUK (CRUD, Toggle Visibilitas, Impor/Ekspor CSV)
+     */
+    function renderAdminProducts() {
+      const q = state.adminSearch.trim().toLowerCase();
+      const filtered = state.produk.filter(p => {
+        const matchQ = !q ||
+          p.NamaProduk.toLowerCase().includes(q) ||
+          p.KandunganUtama.toLowerCase().includes(q) ||
+          p.ID.toLowerCase().includes(q);
+        const matchStatus = state.adminStatusFilter === 'ALL' || p.StatusTampil === state.adminStatusFilter;
+        return matchQ && matchStatus;
+      });
+
+      return `
+        <div class="panel-card">
+          <div class="toolbar">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:260px;">
+              <input
+                type="text"
+                class="form-control"
+                style="flex:1;min-width:200px;"
+                placeholder="Cari ID, nama produk, atau kandungan..."
+                value="${escapeHtml(state.adminSearch)}"
+                oninput="state.adminSearch=this.value; renderApp();"
+              />
+              <select class="form-control" onchange="state.adminStatusFilter=this.value; renderApp();">
+                <option value="ALL" ${state.adminStatusFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
+                <option value="Tampil" ${state.adminStatusFilter === 'Tampil' ? 'selected' : ''}>Tampil</option>
+                <option value="Sembunyikan" ${state.adminStatusFilter === 'Sembunyikan' ? 'selected' : ''}>Sembunyikan</option>
+              </select>
+            </div>
+
+            <div class="toolbar-actions">
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Impor CSV
+                <input type="file" accept=".csv,text/csv" style="display:none;" onchange="handleCsvImport(event)" />
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportProductsCsv()">
+                Ekspor CSV
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProductFormModal()">
+                + Tambah Produk
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Status Tampil</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.length === 0 ? `
+                  <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">Belum ada data produk yang sesuai.</td></tr>
+                ` : filtered.map(p => `
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:var(--text-main);">${escapeHtml(p.NamaProduk)}</div>
+                      <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(p.ID)} • ${escapeHtml(p.BentukSediaan)} (${escapeHtml(p.IsiKemasan)})</div>
+                    </td>
+                    <td>
+                      <div style="font-size:0.8rem;font-weight:600;color:var(--primary);">${escapeHtml(getJenisName(p.IDKategoriJenis))}</div>
+                      <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(getManfaatText(p.IDKategoriManfaat))}</div>
+                    </td>
+                    <td style="font-weight:700;white-space:nowrap;">${formatRupiah(p.Harga)}</td>
+                    <td>
+                      <button
+                        type="button"
+                        class="status-pill ${p.StatusTampil === 'Tampil' ? 'tampil' : 'sembunyikan'}"
+                        onclick="toggleProductVisibility('${p.ID}')"
+                        title="Klik untuk mengubah visibilitas stok"
+                      >
+                        ${p.StatusTampil === 'Tampil' ? '● Tampil' : '○ Sembunyikan'}
+                      </button>
+                    </td>
+                    <td style="text-align:right;white-space:nowrap;">
+                      <button type="button" class="btn btn-soft btn-sm" onclick="openProductFormModal('${p.ID}')">Ubah</button>
+                      <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.ID}')">Hapus</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleProductVisibility(productId) {
+      const idx = state.produk.findIndex(p => p.ID === productId);
+      if (idx === -1) return;
+      state.produk[idx].StatusTampil = state.produk[idx].StatusTampil === 'Tampil' ? 'Sembunyikan' : 'Tampil';
+      saveProduk();
+      updateCompareUI();
+      showToast(`Status "${state.produk[idx].NamaProduk}" diubah menjadi ${state.produk[idx].StatusTampil}`);
+      renderApp();
+    }
+
+    function deleteProduct(productId) {
+      const p = state.produk.find(item => item.ID === productId);
+      if (!p) return;
+      state.produk = state.produk.filter(item => item.ID !== productId);
+      saveProduk();
+      updateCompareUI();
+      showToast(`Produk "${p.NamaProduk}" dihapus`);
+      renderApp();
+    }
+
+    function openProductFormModal(productId = null) {
+      const isEdit = Boolean(productId);
+      const p = isEdit ? state.produk.find(item => item.ID === productId) : {
+        ID: '',
+        NamaProduk: '',
+        IDKategoriJenis: '',
+        IDKategoriManfaat: '',
+        Harga: '',
+        URLFoto: '',
+        BentukSediaan: '',
+        IsiKemasan: '',
+        KandunganUtama: '',
+        JenisEkstrak: '',
+        Manfaat: '',
+        CocokUntuk: '',
+        Keunggulan: '',
+        AturanPakai: '',
+        StatusTampil: 'Tampil'
+      };
+
+      const jenisCats = state.kategori.filter(k => k.TipeKategori === 'Jenis');
+      const manfaatCats = state.kategori.filter(k => k.TipeKategori === 'Manfaat');
+      const selectedManfaatIds = String(p.IDKategoriManfaat || '').split(',').map(s => s.trim()).filter(Boolean);
+
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h2>${isEdit ? 'Ubah Data Produk' : 'Tambah Produk Suplemen'}</h2>
+              <button type="button" class="btn-icon-circle" onclick="closeModal()">✕</button>
+            </div>
+
+            <form onsubmit="submitProductForm(event, '${isEdit ? p.ID : ''}')" class="form-grid">
+              <div class="form-group full">
+                <label>Nama Produk <span class="req">*</span></label>
+                <input type="text" id="fNamaProduk" class="form-control" value="${escapeHtml(p.NamaProduk)}" required />
+              </div>
+
+              <div class="form-group">
+                <label>Kategori Jenis (Opsional)</label>
+                <select id="fIDKategoriJenis" class="form-control">
+                  <option value="">-- Tidak dipilih --</option>
+                  ${jenisCats.map(k => `<option value="${k.ID}" ${p.IDKategoriJenis === k.ID ? 'selected' : ''}>${escapeHtml(k.NamaKategori)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Harga Jual (Rupiah) <span class="req">*</span></label>
+                <input type="number" id="fHarga" class="form-control" min="0" step="500" value="${escapeHtml(p.Harga)}" required />
+              </div>
+
+              <div class="form-group full">
+                <label>Kategori Manfaat <span class="req">*</span> (Bisa pilih lebih dari satu)</label>
+                <div class="checkbox-pills" id="fManfaatGroup">
+                  ${manfaatCats.map(k => `
+                    <label class="check-pill">
+                      <input type="checkbox" name="fManfaat" value="${k.ID}" ${selectedManfaatIds.includes(k.ID) ? 'checked' : ''} />
+                      <span>${escapeHtml(k.NamaKategori)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div id="fManfaatErr" style="font-size:0.78rem;color:var(--danger);font-weight:600;" class="hidden">Pilih minimal satu Kategori Manfaat.</div>
+              </div>
+
+              <div class="form-group">
+                <label>Bentuk Sediaan <span class="req">*</span></label>
+                <input type="text" id="fBentukSediaan" class="form-control" placeholder="Contoh: Kapsul, Tablet, Cair, Bubuk" value="${escapeHtml(p.BentukSediaan)}" required />
+              </div>
+
+              <div class="form-group">
+                <label>Kemasan & Isi <span class="req">*</span></label>
+                <input type="text" id="fIsiKemasan" class="form-control" placeholder="Contoh: Botol 30 Kapsul, 60 mL" value="${escapeHtml(p.IsiKemasan)}" required />
+              </div>
+
+              <div class="form-group full">
+                <label>URL Foto Produk (Opsional)</label>
+                <input type="url" id="fURLFoto" class="form-control" placeholder="https://..." value="${escapeHtml(p.URLFoto)}" />
+              </div>
+
+              <div class="form-group full">
+                <label>Kandungan Utama <span class="req">*</span></label>
+                <textarea id="fKandunganUtama" class="form-control" placeholder="Komposisi bahan aktif dan takarannya" required>${escapeHtml(p.KandunganUtama)}</textarea>
+              </div>
+
+              <div class="form-group full">
+                <label>Jenis Ekstrak (Opsional)</label>
+                <input type="text" id="fJenisEkstrak" class="form-control" placeholder="Keterangan jenis ekstrak bahan aktif (jika ada)" value="${escapeHtml(p.JenisEkstrak)}" />
+              </div>
+
+              <div class="form-group full">
+                <label>Manfaat (Opsional)</label>
+                <textarea id="fManfaat" class="form-control" placeholder="Penjelasan khasiat utama produk">${escapeHtml(p.Manfaat)}</textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Cocok Untuk (Opsional)</label>
+                <input type="text" id="fCocokUntuk" class="form-control" placeholder="Target pengguna atau kondisi" value="${escapeHtml(p.CocokUntuk)}" />
+              </div>
+
+              <div class="form-group">
+                <label>Keunggulan (Opsional)</label>
+                <input type="text" id="fKeunggulan" class="form-control" placeholder="Poin nilai tambah produk" value="${escapeHtml(p.Keunggulan)}" />
+              </div>
+
+              <div class="form-group full">
+                <label>Cara Pakai / Aturan Pakai <span class="req">*</span></label>
+                <textarea id="fAturanPakai" class="form-control" placeholder="Cara pakai, dosis, dan waktu konsumsi" required>${escapeHtml(p.AturanPakai)}</textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Status Tampil</label>
+                <select id="fStatusTampil" class="form-control">
+                  <option value="Tampil" ${p.StatusTampil === 'Tampil' ? 'selected' : ''}>Tampil (Stok Tersedia)</option>
+                  <option value="Sembunyikan" ${p.StatusTampil === 'Sembunyikan' ? 'selected' : ''}>Sembunyikan (Stok Kosong)</option>
+                </select>
+              </div>
+
+              <div class="form-group full" style="flex-direction:row;justify-content:flex-end;gap:10px;margin-top:8px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Produk</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitProductForm(event, existingId) {
+      event.preventDefault();
+      const checkedManfaat = Array.from(document.querySelectorAll('input[name="fManfaat"]:checked')).map(el => el.value);
+      if (checkedManfaat.length === 0) {
+        document.getElementById('fManfaatErr').classList.remove('hidden');
+        return;
+      }
+
+      const payload = {
+        NamaProduk: document.getElementById('fNamaProduk').value.trim(),
+        IDKategoriJenis: document.getElementById('fIDKategoriJenis').value,
+        IDKategoriManfaat: checkedManfaat.join(','),
+        Harga: Number(document.getElementById('fHarga').value) || 0,
+        URLFoto: document.getElementById('fURLFoto').value.trim(),
+        BentukSediaan: document.getElementById('fBentukSediaan').value.trim(),
+        IsiKemasan: document.getElementById('fIsiKemasan').value.trim(),
+        KandunganUtama: document.getElementById('fKandunganUtama').value.trim(),
+        JenisEkstrak: document.getElementById('fJenisEkstrak').value.trim(),
+        Manfaat: document.getElementById('fManfaat').value.trim(),
+        CocokUntuk: document.getElementById('fCocokUntuk').value.trim(),
+        Keunggulan: document.getElementById('fKeunggulan').value.trim(),
+        AturanPakai: document.getElementById('fAturanPakai').value.trim(),
+        StatusTampil: document.getElementById('fStatusTampil').value
+      };
+
+      if (existingId) {
+        const idx = state.produk.findIndex(item => item.ID === existingId);
+        if (idx !== -1) {
+          state.produk[idx] = { ...state.produk[idx], ...payload };
+        }
+        showToast('Perubahan produk disimpan');
+      } else {
+        const newId = 'PRD-' + String(Date.now()).slice(-6);
+        state.produk.unshift({
+          ID: newId,
+          Dibuat: nowTimestamp(),
+          ...payload
+        });
+        showToast('Produk baru berhasil ditambahkan');
+      }
+
+      saveProduk();
+      updateCompareUI();
+      closeModal();
+      renderApp();
+    }
+
+    /**
+     * EKSPOR & IMPOR CSV (M4-F3 & M4-F4)
+     */
+    const PRODUK_CSV_HEADERS = [
+      'ID', 'Dibuat', 'NamaProduk', 'IDKategoriJenis', 'IDKategoriManfaat',
+      'Harga', 'URLFoto', 'BentukSediaan', 'IsiKemasan', 'KandunganUtama',
+      'JenisEkstrak', 'Manfaat', 'CocokUntuk', 'Keunggulan', 'AturanPakai', 'StatusTampil'
+    ];
+
+    function escapeCsvCell(val) {
+      const str = val === null || val === undefined ? '' : String(val);
+      if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function exportProductsCsv() {
+      const rows = [
+        PRODUK_CSV_HEADERS.join(','),
+        ...state.produk.map(p => PRODUK_CSV_HEADERS.map(h => escapeCsvCell(p[h])).join(','))
+      ];
+      const csvContent = '\uFEFF' + rows.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NutriBest_Produk_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File CSV produk berhasil diunduh');
+    }
+
+    function parseCsvText(text) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = '';
+      let inQuotes = false;
+      const cleanText = text.replace(/^\uFEFF/, '');
+
+      // Deteksi otomatis pemisah kolom (koma ',', titik koma ';', atau tab '\t')
+      const firstLine = cleanText.split(/\r?\n/)[0] || '';
+      const countComma = (firstLine.match(/,/g) || []).length;
+      const countSemi = (firstLine.match(/;/g) || []).length;
+      const countTab = (firstLine.match(/\t/g) || []).length;
+      let delimiter = ',';
+      if (countSemi > countComma && countSemi >= countTab) delimiter = ';';
+      else if (countTab > countComma && countTab > countSemi) delimiter = '\t';
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            currentVal += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentVal += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            currentRow.push(currentVal);
+            currentVal = '';
+          } else if (ch === '\r' && next === '\n') {
+            currentRow.push(currentVal);
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            currentRow.push(currentVal);
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+          } else {
+            currentVal += ch;
+          }
+        }
+      }
+      if (currentVal !== '' || currentRow.length > 0) {
+        currentRow.push(currentVal);
+        rows.push(currentRow);
+      }
+      return rows.filter(r => r.some(cell => cell.trim() !== ''));
+    }
+
+    function normalizeHeaderKey(header) {
+      return String(header || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function parseHargaCsv(rawVal) {
+      if (rawVal === undefined || rawVal === null || String(rawVal).trim() === '') return null;
+      // Hapus akhiran desimal .00 atau ,00 agar harga tidak berlipat 100x
+      let cleaned = String(rawVal).trim().replace(/[.,]00$/, '');
+      const digits = cleaned.replace(/[^\d]/g, '');
+      return digits ? Number(digits) : null;
+    }
+
+    function resolveOrCreateKategoriId(rawVal, tipe) {
+      const val = String(rawVal || '').trim();
+      if (!val) return '';
+      const lower = val.toLowerCase();
+      // Cek kecocokan berdasarkan ID atau NamaKategori (case-insensitive)
+      let found = state.kategori.find(
+        k => k.TipeKategori === tipe &&
+          (k.ID.toLowerCase() === lower || k.NamaKategori.toLowerCase() === lower)
+      );
+      if (found) return found.ID;
+
+      // Jika belum ada di master kategori, otomatis tambahkan
+      const prefix = tipe === 'Jenis' ? 'KAT-J' : 'KAT-M';
+      const newId = prefix + String(Date.now() + Math.floor(Math.random() * 1000)).slice(-4);
+      state.kategori.push({
+        ID: newId,
+        Dibuat: nowTimestamp(),
+        TipeKategori: tipe,
+        NamaKategori: val
+      });
+      return newId;
+    }
+
+    function handleCsvImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const rows = parseCsvText(e.target.result);
+        if (rows.length < 2) {
+          showToast('File CSV kosong atau tidak memiliki baris data.');
+          return;
+        }
+        const headers = rows[0].map(h => normalizeHeaderKey(h));
+        const hasNamaProduk = headers.includes('namaproduk');
+        if (!hasNamaProduk) {
+          showToast('Header CSV tidak terbaca. Pastikan ada kolom "NamaProduk" di baris pertama.');
+          return;
+        }
+
+        let updatedCount = 0;
+        let addedCount = 0;
+        let kategoriChanged = false;
+        const initialKatCount = state.kategori.length;
+
+        for (let r = 1; r < rows.length; r++) {
+          const obj = {};
+          headers.forEach((h, i) => {
+            if (h) obj[h] = (rows[r][i] || '').trim();
+          });
+          if (!obj.namaproduk) continue;
+
+          // Ambil alias header yang umum dipakai di Excel/Google Sheets
+          const rawJenis = obj.idkategorijenis ?? obj.kategorijenis ?? obj.jenis;
+          const rawManfaat = obj.idkategorimanfaat ?? obj.kategorimanfaat;
+          const rawHarga = obj.harga ?? obj.hargarp ?? obj.hargajual ?? obj.price;
+          const rawBentuk = obj.bentuksediaan ?? obj.bentuk;
+          const rawKemasan = obj.isikemasan ?? obj.kemasanisi ?? obj.kemasandanisi ?? obj.kemasan;
+          const rawKandungan = obj.kandunganutama ?? obj.kandungan;
+          const rawAturan = obj.aturanpakai ?? obj.carapakai ?? obj.dosis;
+          const parsedHarga = parseHargaCsv(rawHarga);
+
+          const resolvedJenis = rawJenis !== undefined
+            ? resolveOrCreateKategoriId(rawJenis, 'Jenis')
+            : undefined;
+
+          const resolvedManfaat = rawManfaat !== undefined
+            ? String(rawManfaat)
+                .split(',')
+                .map(s => resolveOrCreateKategoriId(s, 'Manfaat'))
+                .filter(Boolean)
+                .join(',')
+            : undefined;
+
+          // Cocokkan produk lama berdasarkan ID atau NamaProduk
+          let existingIdx = -1;
+          if (obj.id) {
+            existingIdx = state.produk.findIndex(p => p.ID === obj.id);
+          }
+          if (existingIdx === -1) {
+            existingIdx = state.produk.findIndex(
+              p => p.NamaProduk.toLowerCase() === obj.namaproduk.toLowerCase()
+            );
+          }
+
+          if (existingIdx !== -1) {
+            const prev = state.produk[existingIdx];
+            state.produk[existingIdx] = {
+              ...prev,
+              NamaProduk: obj.namaproduk,
+              IDKategoriJenis: resolvedJenis !== undefined ? resolvedJenis : prev.IDKategoriJenis,
+              IDKategoriManfaat: resolvedManfaat !== undefined ? resolvedManfaat : prev.IDKategoriManfaat,
+              Harga: parsedHarga !== null ? parsedHarga : prev.Harga,
+              URLFoto: obj.urlfoto !== undefined ? obj.urlfoto : prev.URLFoto,
+              BentukSediaan: rawBentuk !== undefined ? (rawBentuk || prev.BentukSediaan) : prev.BentukSediaan,
+              IsiKemasan: rawKemasan !== undefined ? (rawKemasan || prev.IsiKemasan) : prev.IsiKemasan,
+              KandunganUtama: rawKandungan !== undefined ? (rawKandungan || prev.KandunganUtama) : prev.KandunganUtama,
+              JenisEkstrak: obj.jenisekstrak !== undefined ? obj.jenisekstrak : prev.JenisEkstrak,
+              Manfaat: obj.manfaat !== undefined ? obj.manfaat : prev.Manfaat,
+              CocokUntuk: obj.cocokuntuk !== undefined ? obj.cocokuntuk : prev.CocokUntuk,
+              Keunggulan: obj.keunggulan !== undefined ? obj.keunggulan : prev.Keunggulan,
+              AturanPakai: rawAturan !== undefined ? (rawAturan || prev.AturanPakai) : prev.AturanPakai,
+              StatusTampil: obj.statustampil !== undefined
+                ? ((obj.statustampil || '').toLowerCase() === 'sembunyikan' ? 'Sembunyikan' : 'Tampil')
+                : prev.StatusTampil
+            };
+            updatedCount++;
+          } else {
+            state.produk.push({
+              ID: obj.id || 'PRD-' + String(Date.now() + r).slice(-6),
+              Dibuat: obj.dibuat || nowTimestamp(),
+              NamaProduk: obj.namaproduk,
+              IDKategoriJenis: resolvedJenis || '',
+              IDKategoriManfaat: resolvedManfaat || '',
+              Harga: parsedHarga !== null ? parsedHarga : 0,
+              URLFoto: obj.urlfoto || '',
+              BentukSediaan: rawBentuk || '-',
+              IsiKemasan: rawKemasan || '-',
+              KandunganUtama: rawKandungan || '-',
+              JenisEkstrak: obj.jenisekstrak || '',
+              Manfaat: obj.manfaat || '',
+              CocokUntuk: obj.cocokuntuk || '',
+              Keunggulan: obj.keunggulan || '',
+              AturanPakai: rawAturan || '-',
+              StatusTampil: (obj.statustampil || '').toLowerCase() === 'sembunyikan' ? 'Sembunyikan' : 'Tampil'
+            });
+            addedCount++;
+          }
+        }
+
+        kategoriChanged = state.kategori.length !== initialKatCount;
+        if (kategoriChanged) saveKategori();
+        saveProduk();
+        updateCompareUI();
+        renderApp();
+        showToast(`Impor selesai: ${addedCount} ditambah, ${updatedCount} diperbarui`);
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /**
+     * M5. MANAJEMEN KATEGORI
+     */
+    function renderAdminCategories() {
+      const jenisCats = state.kategori.filter(k => k.TipeKategori === 'Jenis');
+      const manfaatCats = state.kategori.filter(k => k.TipeKategori === 'Manfaat');
+
+      return `
+        <div class="cat-grid">
+          <div class="panel-card">
+            <div class="toolbar">
+              <div>
+                <h3 class="section-title">Kategori Jenis</h3>
+                <p class="result-meta">Pengelompokan bentuk/tipe suplemen</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCategoryModal('Jenis')">+ Tambah Jenis</button>
+            </div>
+            ${jenisCats.map(k => `
+              <div class="cat-list-item">
+                <div>
+                  <div style="font-weight:700;">${escapeHtml(k.NamaKategori)}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(k.ID)}</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="openCategoryModal('Jenis', '${k.ID}')">Ubah</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteCategory('${k.ID}')">Hapus</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="panel-card">
+            <div class="toolbar">
+              <div>
+                <h3 class="section-title">Kategori Manfaat</h3>
+                <p class="result-meta">Pengelompokan tujuan/khasiat kesehatan</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCategoryModal('Manfaat')">+ Tambah Manfaat</button>
+            </div>
+            ${manfaatCats.map(k => `
+              <div class="cat-list-item">
+                <div>
+                  <div style="font-weight:700;">${escapeHtml(k.NamaKategori)}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(k.ID)}</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="openCategoryModal('Manfaat', '${k.ID}')">Ubah</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteCategory('${k.ID}')">Hapus</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openCategoryModal(tipe, categoryId = null) {
+      const isEdit = Boolean(categoryId);
+      const cat = isEdit ? state.kategori.find(k => k.ID === categoryId) : { ID: '', TipeKategori: tipe, NamaKategori: '' };
+
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+          <div class="modal-box sm">
+            <div class="modal-header">
+              <h2>${isEdit ? 'Ubah' : 'Tambah'} Kategori ${escapeHtml(tipe)}</h2>
+              <button type="button" class="btn-icon-circle" onclick="closeModal()">✕</button>
+            </div>
+            <form onsubmit="submitCategoryForm(event, '${tipe}', '${isEdit ? cat.ID : ''}')" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label>Nama Kategori <span class="req">*</span></label>
+                <input type="text" id="fNamaKategori" class="form-control" value="${escapeHtml(cat.NamaKategori)}" required autofocus />
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitCategoryForm(event, tipe, existingId) {
+      event.preventDefault();
+      const nama = document.getElementById('fNamaKategori').value.trim();
+      if (!nama) return;
+
+      if (existingId) {
+        const idx = state.kategori.findIndex(k => k.ID === existingId);
+        if (idx !== -1) state.kategori[idx].NamaKategori = nama;
+        showToast('Kategori berhasil diperbarui');
+      } else {
+        const prefix = tipe === 'Jenis' ? 'KAT-J' : 'KAT-M';
+        const newId = prefix + String(Date.now()).slice(-4);
+        state.kategori.push({
+          ID: newId,
+          Dibuat: nowTimestamp(),
+          TipeKategori: tipe,
+          NamaKategori: nama
+        });
+        showToast('Kategori baru ditambahkan');
+      }
+
+      saveKategori();
+      closeModal();
+      renderApp();
+    }
+
+    function deleteCategory(categoryId) {
+      const cat = state.kategori.find(k => k.ID === categoryId);
+      if (!cat) return;
+      const inUse = state.produk.some(p =>
+        p.IDKategoriJenis === categoryId ||
+        String(p.IDKategoriManfaat || '').split(',').map(s => s.trim()).includes(categoryId)
+      );
+      if (inUse) {
+        showToast(`Kategori "${cat.NamaKategori}" masih dipakai produk`);
+        return;
+      }
+      state.kategori = state.kategori.filter(k => k.ID !== categoryId);
+      saveKategori();
+      showToast(`Kategori "${cat.NamaKategori}" dihapus`);
+      renderApp();
+    }
+
+    /**
+     * M6. SIAP SALIN WA (Admin)
+     */
+    function buildWaCopyText(p) {
+      if (!p) return '';
+      const lines = [
+        `*${p.NamaProduk}*`,
+        `• Kategori Jenis: ${getJenisName(p.IDKategoriJenis)}`,
+        `• Kategori Manfaat: ${getManfaatText(p.IDKategoriManfaat)}`,
+        `• Harga: *${formatRupiah(p.Harga)}*`,
+        `• Bentuk: ${p.BentukSediaan}`,
+        `• Kemasan & Isi: ${p.IsiKemasan}`,
+        `• Kandungan Utama: ${p.KandunganUtama}`
+      ];
+
+      if (p.JenisEkstrak && p.JenisEkstrak.trim()) lines.push(`• Jenis Ekstrak: ${p.JenisEkstrak.trim()}`);
+      if (p.Manfaat && p.Manfaat.trim()) lines.push(`• Manfaat: ${p.Manfaat.trim()}`);
+      if (p.CocokUntuk && p.CocokUntuk.trim()) lines.push(`• Cocok Untuk: ${p.CocokUntuk.trim()}`);
+      if (p.Keunggulan && p.Keunggulan.trim()) lines.push(`• Keunggulan: ${p.Keunggulan.trim()}`);
+      lines.push(`• Cara Pakai: ${p.AturanPakai}`);
+      lines.push('');
+      lines.push('_NutriBest — Best Nutrition Just For You_');
+      return lines.join('\n');
+    }
+
+    function renderAdminWaGenerator() {
+      if (!state.waSelectedId && state.produk.length > 0) {
+        state.waSelectedId = state.produk[0].ID;
+      }
+      const selected = state.produk.find(p => p.ID === state.waSelectedId) || state.produk[0];
+      const previewText = selected ? buildWaCopyText(selected) : 'Belum ada data produk.';
+
+      return `
+        <div class="panel-card">
+          <div class="wa-grid">
+            <div>
+              <h3 class="section-title" style="margin-bottom:6px;">Pilih Produk</h3>
+              <p class="result-meta" style="margin-bottom:14px;">Mencakup seluruh produk (termasuk status disembunyikan) untuk balasan chat pelanggan.</p>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>Cari & Pilih Produk</label>
+                <select class="form-control" onchange="state.waSelectedId=this.value; renderApp();">
+                  ${state.produk.map(p => `
+                    <option value="${p.ID}" ${selected && p.ID === selected.ID ? 'selected' : ''}>
+                      ${escapeHtml(p.NamaProduk)} — ${formatRupiah(p.Harga)} [${p.StatusTampil}]
+                    </option>
+                  `).join('')}
+                </select>
+              </div>
+
+              ${selected ? `
+                <div style="background:var(--bg-main);padding:14px;border-radius:var(--radius-md);font-size:0.83rem;">
+                  <div style="font-weight:700;margin-bottom:4px;">Status Stok Saat Ini:
+                    <span style="color:${selected.StatusTampil === 'Tampil' ? 'var(--primary)' : 'var(--danger)'};">
+                      ${selected.StatusTampil}
+                    </span>
+                  </div>
+                  <div style="color:var(--text-muted);">ID Produk: ${escapeHtml(selected.ID)}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;">
+                <h3 class="section-title">Pratinjau Teks WhatsApp</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="copyWaPreviewText()">
+                  Salin ke Clipboard
+                </button>
+              </div>
+              <div class="wa-preview-box" id="waPreviewBox">${escapeHtml(previewText)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyWaPreviewText() {
+      const box = document.getElementById('waPreviewBox');
+      if (!box) return;
+      const text = box.textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Format informasi produk berhasil disalin!');
+    }
+
+    /**
+     * PENGATURAN WHATSAPP & SINKRONISASI GOOGLE SHEETS CSV
+     */
+    function openSettingsModal() {
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+          <div class="modal-box">
+            <div class="modal-header">
+              <div>
+                <h2>Konfigurasi WhatsApp & Google Sheets</h2>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Atur nomor pemesanan WhatsApp dan tautan CSV Google Sheets (Publish to web).</p>
+              </div>
+              <button type="button" class="btn-icon-circle" onclick="closeModal()">✕</button>
+            </div>
+
+            <form onsubmit="submitSettingsForm(event)" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label>Nomor WhatsApp Admin (Format Internasional, misal: 6281234567890)</label>
+                <input type="text" id="cfgWa" class="form-control" value="${escapeHtml(state.config.whatsappNumber)}" required />
+              </div>
+
+              <div class="form-group">
+                <label>URL CSV Google Sheets — Sheet Produk (Opsional)</label>
+                <input type="url" id="cfgSheetProduk" class="form-control" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" value="${escapeHtml(state.config.sheetProdukCsvUrl)}" />
+              </div>
+
+              <div class="form-group">
+                <label>URL CSV Google Sheets — Sheet Kategori (Opsional)</label>
+                <input type="url" id="cfgSheetKategori" class="form-control" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" value="${escapeHtml(state.config.sheetKategoriCsvUrl)}" />
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:6px;">
+                <button type="button" class="btn btn-soft btn-sm" onclick="syncFromGoogleSheets(false)">↻ Tarik Data Sheets Sekarang</button>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                  <button type="submit" class="btn btn-primary">Simpan Konfigurasi</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitSettingsForm(event) {
+      event.preventDefault();
+      state.config.whatsappNumber = document.getElementById('cfgWa').value.trim();
+      state.config.sheetProdukCsvUrl = document.getElementById('cfgSheetProduk').value.trim();
+      state.config.sheetKategoriCsvUrl = document.getElementById('cfgSheetKategori').value.trim();
+      saveConfig();
+      closeModal();
+      showToast('Konfigurasi disimpan');
+      if (state.config.sheetProdukCsvUrl || state.config.sheetKategoriCsvUrl) {
+        syncFromGoogleSheets(false);
+      }
+    }
+
+    async function syncFromGoogleSheets(silent = false) {
+      try {
+        if (state.config.sheetKategoriCsvUrl) {
+          const resKat = await fetch(state.config.sheetKategoriCsvUrl);
+          const csvKat = await resKat.text();
+          const rowsKat = parseCsvText(csvKat);
+          if (rowsKat.length > 1) {
+            const headers = rowsKat[0].map(h => h.trim());
+            const parsedKat = [];
+            for (let i = 1; i < rowsKat.length; i++) {
+              const obj = {};
+              headers.forEach((h, idx) => obj[h] = (rowsKat[i][idx] || '').trim());
+              if (obj.ID && obj.NamaKategori) parsedKat.push(obj);
+            }
+            if (parsedKat.length) {
+              state.kategori = parsedKat;
+              saveKategori();
+            }
+          }
+        }
+
+        if (state.config.sheetProdukCsvUrl) {
+          const resPrd = await fetch(state.config.sheetProdukCsvUrl);
+          const csvPrd = await resPrd.text();
+          const rowsPrd = parseCsvText(csvPrd);
+          if (rowsPrd.length > 1) {
+            const headers = rowsPrd[0].map(h => h.trim());
+            const parsedPrd = [];
+            for (let i = 1; i < rowsPrd.length; i++) {
+              const obj = {};
+              headers.forEach((h, idx) => obj[h] = (rowsPrd[i][idx] || '').trim());
+              if (obj.NamaProduk) {
+                parsedPrd.push({
+                  ...obj,
+                  Harga: Number(String(obj.Harga || '0').replace(/[^\d]/g, '')) || 0,
+                  StatusTampil: obj.StatusTampil === 'Sembunyikan' ? 'Sembunyikan' : 'Tampil'
+                });
+              }
+            }
+            if (parsedPrd.length) {
+              state.produk = parsedPrd;
+              saveProduk();
+            }
+          }
+        }
+
+        updateCompareUI();
+        renderApp();
+        if (!silent) showToast('Sinkronisasi Google Sheets berhasil');
+      } catch (err) {
+        if (!silent) showToast('Gagal menarik CSV Google Sheets. Periksa URL Publish to web.');
+      }
+    }
+
+    /**
+     * MODAL HELPERS & MAIN RENDER
+     */
+    function closeModal() {
+      document.getElementById('modalRoot').innerHTML = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.classList.contains('modal-backdrop')) {
+        closeModal();
+      }
+    }
+
+    function renderApp() {
+      const root = document.getElementById('appRoot');
+      if (state.viewMode === 'admin') {
+        root.innerHTML = renderAdminView();
+      } else {
+        root.innerHTML = state.publicTab === 'compare' ? renderCompareView() : renderCatalogView();
+      }
+      updateCompareUI();
+    }
+
+    window.onload = function () {
+      loadState();
+      renderApp();
+    };
+  </script>
+</body>
+</html>
