@@ -1123,8 +1123,9 @@
 
     .charts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
+      align-items: stretch;
     }
 
     .chart-card {
@@ -1133,6 +1134,10 @@
       padding: 24px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .chart-card h3 {
@@ -1145,67 +1150,74 @@
     .chart-card p {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .bar-chart {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      height: 215px;
-      padding-top: 28px;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .bar-col {
-      flex: 1;
-      max-width: 72px;
+    /* Clean Horizontal Bar Chart (Never Overflows Even With 30+ Categories) */
+    .hbar-list {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      height: 100%;
-      justify-content: flex-end;
+      gap: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 6px;
     }
 
-    .bar-val {
-      font-size: 0.72rem;
+    .hbar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hbar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+
+    .hbar-name {
+      font-weight: 600;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hbar-count {
+      font-size: 0.74rem;
       font-weight: 700;
       background: var(--soft-green);
       color: var(--deep-green);
-      padding: 3px 9px;
+      padding: 2px 9px;
       border-radius: var(--radius-pill);
-      margin-bottom: 7px;
-      transition: var(--transition);
+      flex-shrink: 0;
     }
 
-    .bar-col.peak .bar-val,
-    .bar-col:hover .bar-val {
+    .hbar-item.peak .hbar-count {
       background: var(--primary);
       color: #FFFFFF;
     }
 
-    .bar-fill {
+    .hbar-track {
       width: 100%;
-      max-width: 32px;
-      border-radius: 12px 12px 6px 6px;
-      background: #B8D4A0;
-      transition: height 0.4s ease, background 0.2s ease;
-      min-height: 14px;
+      height: 10px;
+      background: rgba(67, 139, 50, 0.1);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
     }
 
-    .bar-col.peak .bar-fill,
-    .bar-col:hover .bar-fill {
-      background: linear-gradient(180deg, var(--primary), var(--deep-green));
+    .hbar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: #9CC080;
+      transition: width 0.35s ease;
+      min-width: 6px;
     }
 
-    .bar-label {
-      margin-top: 10px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-align: center;
-      word-break: break-word;
+    .hbar-item.peak .hbar-fill {
+      background: linear-gradient(90deg, var(--primary), var(--deep-green));
     }
 
     .donut-layout {
@@ -1213,13 +1225,13 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .donut-wrap {
       position: relative;
-      width: 176px;
-      height: 176px;
+      width: 168px;
+      height: 168px;
       flex-shrink: 0;
     }
 
@@ -1249,17 +1261,28 @@
 
     .donut-legend {
       flex: 1;
-      min-width: 185px;
+      min-width: 200px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 6px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .legend-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.84rem;
+      gap: 10px;
+      font-size: 0.83rem;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(67, 139, 50, 0.12);
+    }
+
+    .legend-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .legend-left {
@@ -1267,11 +1290,18 @@
       align-items: center;
       gap: 9px;
       font-weight: 600;
+      min-width: 0;
+    }
+
+    .legend-left span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .legend-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -2839,7 +2869,7 @@
       const jenisCounts = jenisCats.map(k => ({
         name: k.NamaKategori,
         count: state.produk.filter(p => p.IDKategoriJenis === k.ID).length
-      }));
+      })).sort((a, b) => b.count - a.count);
       const maxJenis = Math.max(1, ...jenisCounts.map(i => i.count));
 
       const manfaatCats = state.kategori.filter(k => k.TipeKategori === 'Manfaat');
@@ -2848,7 +2878,7 @@
         name: k.NamaKategori,
         count: state.produk.filter(p => String(p.IDKategoriManfaat || '').split(',').map(s => s.trim()).includes(k.ID)).length,
         color: palette[idx % palette.length]
-      }));
+      })).sort((a, b) => b.count - a.count);
       const totalManfaatLinks = manfaatCounts.reduce((acc, i) => acc + i.count, 0) || 1;
 
       let cumulativePercent = 0;
@@ -2908,17 +2938,21 @@
         <div class="charts-grid">
           <div class="chart-card">
             <h3>Sebaran Produk per Kategori Jenis</h3>
-            <p>Distribusi jumlah item berdasarkan bentuk/jenis suplemen</p>
-            <div class="bar-chart">
+            <p>Urutan kategori dari jumlah produk terbanyak (${jenisCounts.length} kategori)</p>
+            <div class="hbar-list">
               ${jenisCounts.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Belum ada kategori jenis.</p>' :
                 jenisCounts.map(item => {
                   const pct = Math.round((item.count / maxJenis) * 100);
                   const isPeak = item.count === maxJenis && item.count > 0;
                   return `
-                    <div class="bar-col ${isPeak ? 'peak' : ''}">
-                      <span class="bar-val">${item.count}</span>
-                      <div class="bar-fill" style="height:${Math.max(12, pct)}%;"></div>
-                      <span class="bar-label">${escapeHtml(item.name)}</span>
+                    <div class="hbar-item ${isPeak ? 'peak' : ''}">
+                      <div class="hbar-meta">
+                        <span class="hbar-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+                        <span class="hbar-count">${item.count}</span>
+                      </div>
+                      <div class="hbar-track">
+                        <div class="hbar-fill" style="width:${item.count > 0 ? Math.max(4, pct) : 0}%;"></div>
+                      </div>
                     </div>
                   `;
                 }).join('')
@@ -2928,10 +2962,10 @@
 
           <div class="chart-card">
             <h3>Sebaran Produk per Kategori Manfaat</h3>
-            <p>Proporsi fokus manfaat kesehatan di seluruh katalog</p>
+            <p>Proporsi fokus manfaat kesehatan (${manfaatCounts.length} kategori)</p>
             <div class="donut-layout">
               <div class="donut-wrap">
-                <svg width="176" height="176" viewBox="0 0 176 176" style="transform:rotate(-90deg);">
+                <svg width="168" height="168" viewBox="0 0 176 176" style="transform:rotate(-90deg);">
                   <circle cx="88" cy="88" r="${radius}" fill="transparent" stroke="#E5EFD8" stroke-width="24"/>
                   ${donutSegments}
                 </svg>
@@ -2945,7 +2979,7 @@
                   <div class="legend-item">
                     <div class="legend-left">
                       <span class="legend-dot" style="background:${item.color};"></span>
-                      <span>${escapeHtml(item.name)}</span>
+                      <span title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
                     </div>
                     <strong>${item.count}</strong>
                   </div>
@@ -3772,13 +3806,14 @@
      * PENGATURAN WHATSAPP & SINKRONISASI GOOGLE SHEETS CSV
      */
     function openSettingsModal() {
+      const currentHero = state.config.heroImageUrl || '';
       document.getElementById('modalRoot').innerHTML = `
         <div class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
           <div class="modal-box">
             <div class="modal-header">
               <div>
                 <h2>Konfigurasi WhatsApp & Google Sheets</h2>
-                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Atur nomor pemesanan WhatsApp dan tautan CSV Google Sheets (Publish to web).</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Atur nomor pemesanan WhatsApp, foto hero, dan tautan CSV Google Sheets.</p>
               </div>
               <button type="button" class="btn-icon-circle" onclick="closeModal()">✕</button>
             </div>
@@ -3790,8 +3825,18 @@
               </div>
 
               <div class="form-group">
-                <label>URL Foto Hero Banner (Opsional)</label>
-                <input type="url" id="cfgHeroImg" class="form-control" placeholder="https://..." value="${escapeHtml(state.config.heroImageUrl || '')}" />
+                <label>Foto Hero Banner (Upload dari Perangkat atau tempel URL)</label>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                  <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                    Upload Foto dari Perangkat
+                    <input type="file" accept="image/*" style="display:none;" onchange="handleHeroImageUpload(event)" />
+                  </label>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="clearHeroImageInput()">Hapus Foto</button>
+                </div>
+                <input type="text" id="cfgHeroImg" class="form-control" placeholder="https://... (atau otomatis terisi setelah upload)" value="${escapeHtml(currentHero)}" oninput="updateHeroPreview(this.value)" style="margin-top:6px;" />
+                <div id="cfgHeroPreview" style="margin-top:6px;border-radius:14px;overflow:hidden;border:1px dashed var(--border);background:var(--bg-main);max-height:140px;display:${currentHero ? 'flex' : 'none'};align-items:center;justify-content:center;">
+                  ${currentHero ? `<img src="${escapeHtml(currentHero)}" alt="Preview Hero" style="width:100%;max-height:140px;object-fit:cover;display:block;" />` : ''}
+                </div>
               </div>
 
               <div class="form-group">
@@ -3817,13 +3862,56 @@
       `;
     }
 
+    function updateHeroPreview(src) {
+      const box = document.getElementById('cfgHeroPreview');
+      if (!box) return;
+      if (src && src.trim() !== '') {
+        box.style.display = 'flex';
+        box.innerHTML = `<img src="${escapeHtml(src)}" alt="Preview Hero" style="width:100%;max-height:140px;object-fit:cover;display:block;" />`;
+      } else {
+        box.style.display = 'none';
+        box.innerHTML = '';
+      }
+    }
+
+    function clearHeroImageInput() {
+      const input = document.getElementById('cfgHeroImg');
+      if (input) input.value = '';
+      updateHeroPreview('');
+    }
+
+    function handleHeroImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 2MB agar penyimpanan lokal tidak penuh.');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        const input = document.getElementById('cfgHeroImg');
+        if (input) input.value = dataUrl;
+        updateHeroPreview(dataUrl);
+        showToast('Foto berhasil dimuat. Klik "Simpan Konfigurasi" untuk menerapkan.');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
     function submitSettingsForm(event) {
       event.preventDefault();
       state.config.whatsappNumber = document.getElementById('cfgWa').value.trim();
       state.config.heroImageUrl = document.getElementById('cfgHeroImg').value.trim();
       state.config.sheetProdukCsvUrl = document.getElementById('cfgSheetProduk').value.trim();
       state.config.sheetKategoriCsvUrl = document.getElementById('cfgSheetKategori').value.trim();
-      saveConfig();
+      try {
+        saveConfig();
+      } catch (err) {
+        showToast('Gagal menyimpan: ukuran foto terlalu besar untuk penyimpanan browser.');
+        return;
+      }
       closeModal();
       renderApp();
       showToast('Konfigurasi disimpan');
