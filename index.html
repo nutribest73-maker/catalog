@@ -1804,6 +1804,7 @@
      */
     const DEFAULT_CONFIG = {
       whatsappNumber: '6281234567890', // Nomor tujuan WhatsApp NutriBest (format 62...)
+      heroImageUrl: '',                // Opsional: URL foto hero banner yang diatur dari Admin
       sheetProdukCsvUrl: '',           // Opsional: URL CSV Google Sheets (Publish to web) untuk tab Produk
       sheetKategoriCsvUrl: ''          // Opsional: URL CSV Google Sheets (Publish to web) untuk tab Kategori
     };
@@ -2304,12 +2305,27 @@
           </div>
 
           <div class="hero-visual-wrap">
-            <div class="hero-image-frame">
-              <img
-                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80"
-                alt="Nutrisi alami dan bahan organik NutriBest"
-                onerror="this.src='https://placehold.co/600x520/E5EFD8/254E2C?text=NutriBest+Wellness';"
-              />
+            <div class="hero-image-frame" style="display:flex;align-items:center;justify-content:center;">
+              ${state.config.heroImageUrl && state.config.heroImageUrl.trim() !== '' ? `
+                <img
+                  src="${escapeHtml(state.config.heroImageUrl)}"
+                  alt="Hero NutriBest"
+                  loading="eager"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                />
+                <div style="display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;color:var(--text-muted);font-size:0.85rem;">
+                  <span>Foto tidak dapat dimuat</span>
+                </div>
+              ` : `
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;color:var(--text-muted);font-size:0.84rem;opacity:0.75;">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="4"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                  <span>Slot Foto Hero</span>
+                </div>
+              `}
             </div>
             <div class="hero-floating-chip-top">100% Kurasi Pilihan</div>
             <div class="hero-floating-chip">
@@ -3774,6 +3790,11 @@
               </div>
 
               <div class="form-group">
+                <label>URL Foto Hero Banner (Opsional)</label>
+                <input type="url" id="cfgHeroImg" class="form-control" placeholder="https://..." value="${escapeHtml(state.config.heroImageUrl || '')}" />
+              </div>
+
+              <div class="form-group">
                 <label>URL CSV Google Sheets — Sheet Produk (Opsional)</label>
                 <input type="url" id="cfgSheetProduk" class="form-control" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" value="${escapeHtml(state.config.sheetProdukCsvUrl)}" />
               </div>
@@ -3799,10 +3820,12 @@
     function submitSettingsForm(event) {
       event.preventDefault();
       state.config.whatsappNumber = document.getElementById('cfgWa').value.trim();
+      state.config.heroImageUrl = document.getElementById('cfgHeroImg').value.trim();
       state.config.sheetProdukCsvUrl = document.getElementById('cfgSheetProduk').value.trim();
       state.config.sheetKategoriCsvUrl = document.getElementById('cfgSheetKategori').value.trim();
       saveConfig();
       closeModal();
+      renderApp();
       showToast('Konfigurasi disimpan');
       if (state.config.sheetProdukCsvUrl || state.config.sheetKategoriCsvUrl) {
         syncFromGoogleSheets(false);
