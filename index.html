@@ -1834,7 +1834,7 @@
      */
     const DEFAULT_CONFIG = {
       whatsappNumber: '6281234567890', // Nomor tujuan WhatsApp NutriBest (format 62...)
-      heroImageUrl: '',                // Opsional: URL foto hero banner yang diatur dari Admin
+      heroImageUrl: './hero.jpeg',     // Foto hero dari repository GitHub
       sheetProdukCsvUrl: '',           // Opsional: URL CSV Google Sheets (Publish to web) untuk tab Produk
       sheetKategoriCsvUrl: ''          // Opsional: URL CSV Google Sheets (Publish to web) untuk tab Kategori
     };
@@ -1845,7 +1845,16 @@
       PENGGUNA: 'nutribest_v2_pengguna',
       CONFIG: 'nutribest_v2_config',
       SESSION: 'nutribest_v2_session',
-      COMPARE: 'nutribest_v2_compare'
+      COMPARE: 'nutribest_v2_compare',
+      GH_SYNC: 'nutribest_v2_gh_sync'
+    };
+
+    const DEFAULT_GH_SYNC = {
+      owner: 'nutribest73-maker',
+      repo: 'catalog',
+      branch: 'main',
+      path: 'data.json',
+      token: ''
     };
 
     // Data Awal Kategori (Sheet: Kategori)
@@ -2049,60 +2058,22 @@
       localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
     }
 
-    function saveCompare() {
-      localStorage.setItem(STORAGE_KEYS.COMPARE, JSON.stringify(state.compareIds));
-      updateCompareUI();
+    function getGhSyncConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.GH_SYNC);
+        return saved ? { ...DEFAULT_GH_SYNC, ...JSON.parse(saved) } : { ...DEFAULT_GH_SYNC };
+      } catch (e) {
+        return { ...DEFAULT_GH_SYNC };
+      }
+    }
+
+    function saveGhSyncConfig(cfg) {
+      localStorage.setItem(STORAGE_KEYS.GH_SYNC, JSON.stringify(cfg));
     }
 
     /**
-     * HELPER FORMATTING & RELASI DATA
+     * FUNGSI HELPER & UTILITAS UMUM
      */
-    function formatRupiah(angka) {
-      const num = Number(angka) || 0;
-      return 'Rp ' + num.toLocaleString('id-ID');
-    }
-
-    function formatRupiahCompact(angka) {
-      const num = Number(angka) || 0;
-      return 'Rp' + num.toLocaleString('id-ID');
-    }
-
-    function buildProductShareUrl(product) {
-      const baseUrl = window.location.href.split('#')[0].split('?')[0];
-      return `${baseUrl}?produk=${encodeURIComponent(product.ID)}`;
-    }
-
-    async function shareProductLink(productId, event) {
-      if (event) event.stopPropagation();
-      const p = state.produk.find(item => item.ID === productId);
-      if (!p) return;
-
-      const shareUrl = buildProductShareUrl(p);
-      const shareText = `${p.NamaProduk} — ${formatRupiahCompact(p.Harga)}\nLihat detail & pesan di NutriBest:`;
-
-      if (navigator.share) {
-        try {
-          const shareData = {
-            title: `${p.NamaProduk} | NutriBest`,
-            text: shareText,
-            url: shareUrl
-          };
-          await navigator.share(shareData);
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      const ta = document.createElement('textarea');
-      ta.value = `${shareText}\n${shareUrl}`;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast('Link produk berhasil disalin!');
-    }
-
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -2119,141 +2090,274 @@
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     }
 
-    function getJenisName(idJenis) {
-      if (!idJenis) return '-';
-      const found = state.kategori.find(k => k.ID === idJenis && k.TipeKategori === 'Jenis');
-      return found ? found.NamaKategori : idJenis;
+    function formatRupiah(amount) {
+      const num = Number(amount) || 0;
+      return 'Rp ' + num.toLocaleString('id-ID');
     }
 
-    function getManfaatList(idManfaatStr) {
-      if (!idManfaatStr) return [];
-      const ids = String(idManfaatStr).split(',').map(s => s.trim()).filter(Boolean);
-      return ids.map(id => {
-        const found = state.kategori.find(k => k.ID === id && k.TipeKategori === 'Manfaat');
-        return found ? found.NamaKategori : id;
-      });
-    }
-
-    function getManfaatText(idManfaatStr) {
-      const list = getManfaatList(idManfaatStr);
-      return list.length ? list.join(', ') : '-';
+    function formatRupiahCompact(amount) {
+      const num = Number(amount) || 0;
+      return 'Rp' + num.toLocaleString('id-ID');
     }
 
     function displayOptional(val) {
-      return val && String(val).trim() !== '' ? escapeHtml(val) : '-';
+      if (!val || String(val).trim() === '') {
+        return '<span style="color:var(--text-light);font-style:italic;">—</span>';
+      }
+      return escapeHtml(val);
     }
 
-    function buildWhatsAppUrl(product) {
-      const phone = (state.config.whatsappNumber || DEFAULT_CONFIG.whatsappNumber).replace(/\D/g, '');
-      const text = `Halo NutriBest, saya tertarik dan ingin memesan produk berikut:\n\n*${product.NamaProduk}*\nHarga: ${formatRupiah(product.Harga)}\nKemasan: ${product.IsiKemasan}\n\nApakah stoknya tersedia?`;
+    function getJenisName(id) {
+      if (!id) return '-';
+      const found = state.kategori.find(k => k.ID === id && k.TipeKategori === 'Jenis');
+      return found ? found.NamaKategori : '-';
+    }
+
+    function getManfaatList(idsStr) {
+      if (!idsStr) return [];
+      return String(idsStr)
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(id => {
+          const found = state.kategori.find(k => k.ID === id && k.TipeKategori === 'Manfaat');
+          return found ? found.NamaKategori : null;
+        })
+        .filter(Boolean);
+    }
+
+    function getManfaatText(idsStr) {
+      const list = getManfaatList(idsStr);
+      return list.length ? list.join(', ') : '-';
+    }
+
+    function buildWhatsAppUrl(p) {
+      const phone = String(state.config.whatsappNumber || '6281234567890').replace(/[^\d]/g, '');
+      const text = `Halo NutriBest, saya tertarik untuk memesan:\n\n*${p.NamaProduk}*\nHarga: ${formatRupiah(p.Harga)}\n\nApakah stoknya tersedia?`;
       return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
     }
 
-    function renderProductVisual(product, size = 'card') {
-      const dim = size === 'small' ? 48 : 82;
-      const jenis = product.IDKategoriJenis || '';
-      const isCollagen = jenis === 'KAT-J02';
-      const isVit = jenis === 'KAT-J03';
-      const isOmega = jenis === 'KAT-J04';
+    function shareProductLink(productId) {
+      const url = `${window.location.origin}${window.location.pathname}?produk=${encodeURIComponent(productId)}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Link produk berhasil disalin!');
+    }
 
-      const capColor = isCollagen ? '#85A872' : isVit ? '#D4A843' : isOmega ? '#C86D51' : '#254E2C';
-      const labelBg = isCollagen ? '#F2F6EC' : isVit ? '#FDF6E2' : isOmega ? '#FAEDE7' : '#E5EFD8';
-      const leafColor = isOmega ? '#C86D51' : '#438B32';
-
-      const fallbackSvg = `
-        <svg width="${dim}" height="${dim}" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <!-- Subtle Botanical Accent Behind Bottle -->
-          <path d="M18 68C14 52 24 38 38 36C36 52 28 64 18 68Z" fill="#438B32" fill-opacity="0.18"/>
-          <path d="M78 66C82 50 74 36 60 34C62 50 68 62 78 66Z" fill="#438B32" fill-opacity="0.16"/>
-          <!-- Supplement Bottle -->
-          <rect x="33" y="14" width="30" height="11" rx="4" fill="${capColor}"/>
-          <rect x="27" y="27" width="42" height="53" rx="13" fill="#FFFFFF" stroke="#C5D8B3" stroke-width="2.5"/>
-          <rect x="33" y="39" width="30" height="27" rx="7" fill="${labelBg}"/>
-          <!-- Organic Leaf Emblem on Label -->
-          <path d="M48 59V48" stroke="${leafColor}" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M48 51C48 46.8 51.5 44 55.5 44C55.5 48.2 52 51 48 51Z" fill="${leafColor}" fill-opacity="0.78"/>
-          <path d="M48 54C48 50.6 45 48 41.5 48C41.5 51.4 44.5 54 48 54Z" fill="${capColor}"/>
-          <!-- Small Natural Accent Dot -->
-          <circle cx="72" cy="24" r="4" fill="#E5EFD8" stroke="#438B32" stroke-width="1.5" stroke-opacity="0.45"/>
-        </svg>
-      `;
-
-      if (product.URLFoto && product.URLFoto.trim() !== '') {
-        return `<img src="${escapeHtml(product.URLFoto)}" alt="${escapeHtml(product.NamaProduk)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-                <div class="product-thumb-circle" style="display:none;">${fallbackSvg}</div>`;
+    function renderProductVisual(p, size = 'normal') {
+      if (p.URLFoto && String(p.URLFoto).trim() !== '') {
+        return `<img src="${escapeHtml(p.URLFoto)}" alt="${escapeHtml(p.NamaProduk)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="product-thumb-circle" style="display:none;${size === 'small' ? 'width:60px;height:60px;' : ''}">
+            <svg width="${size === 'small' ? '28' : '48'}" height="${size === 'small' ? '28' : '48'}" viewBox="0 0 64 64" fill="none">
+              <g transform="rotate(38 32 32)">
+                <rect x="8" y="19" width="48" height="26" rx="13" stroke="#254E2C" stroke-width="3.2" fill="#E5EFD8"/>
+                <line x1="32" y1="19" x2="32" y2="45" stroke="#254E2C" stroke-width="3"/>
+              </g>
+            </svg>
+          </div>`;
       }
-      return size === 'card'
-        ? `<div class="product-thumb-circle">${fallbackSvg}</div>`
-        : fallbackSvg;
+      return `
+        <div class="product-thumb-circle" style="${size === 'small' ? 'width:60px;height:60px;' : ''}">
+          <svg width="${size === 'small' ? '30' : '54'}" height="${size === 'small' ? '30' : '54'}" viewBox="0 0 64 64" fill="none">
+            <g transform="rotate(38 32 32)">
+              <rect x="8" y="19" width="48" height="26" rx="13" stroke="#254E2C" stroke-width="3" fill="#E5EFD8"/>
+              <line x1="32" y1="19" x2="32" y2="45" stroke="#254E2C" stroke-width="2.8"/>
+              <path d="M24.5 29.5C22.5 25.5 18 24 14.5 26C16 29.5 20 31.5 24.5 29.5Z" stroke="#438B32" stroke-width="2.2" stroke-linejoin="round" fill="rgba(67,139,50,0.22)"/>
+              <path d="M24.5 34C22.5 38 18 39.5 14.5 37.5C16 34 20 32 24.5 34Z" stroke="#438B32" stroke-width="2.2" stroke-linejoin="round" fill="rgba(67,139,50,0.22)"/>
+              <path d="M43 26.5C47 26.5 49.5 29 49.5 32.5" stroke="#254E2C" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>`;
     }
 
-    function showToast(message) {
-      const root = document.getElementById('toastRoot');
-      const el = document.createElement('div');
-      el.className = 'toast';
-      el.textContent = message;
-      root.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 220);
-      }, 2600);
-    }
-
-    /**
-     * NAVIGASI & PERBANDINGAN
-     */
-    function switchPublicView(tab) {
-      state.viewMode = 'public';
-      state.publicTab = tab;
-      document.getElementById('publicNav').classList.remove('hidden');
-      document.getElementById('navCatalogBtn').classList.toggle('active', tab === 'catalog');
-      document.getElementById('navCompareBtn').classList.toggle('active', tab === 'compare');
-      renderApp();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function saveCompare() {
+      localStorage.setItem(STORAGE_KEYS.COMPARE, JSON.stringify(state.compareIds));
     }
 
     function toggleCompare(productId, event) {
       if (event) event.stopPropagation();
       const idx = state.compareIds.indexOf(productId);
-      if (idx > -1) {
+      if (idx !== -1) {
         state.compareIds.splice(idx, 1);
-        showToast('Produk dihapus dari daftar perbandingan');
       } else {
         if (state.compareIds.length >= 3) {
-          showToast('Maksimal 3 produk dapat dibandingkan sekaligus');
+          showToast('Maksimal 3 produk dapat dibandingkan sekaligus.');
           return;
         }
         state.compareIds.push(productId);
-        showToast('Produk ditambahkan ke perbandingan');
       }
       saveCompare();
+      updateCompareUI();
       renderApp();
     }
 
     function clearCompare() {
       state.compareIds = [];
       saveCompare();
+      updateCompareUI();
       renderApp();
     }
 
     function updateCompareUI() {
-      const activeIds = new Set(state.produk.filter(p => p.StatusTampil === 'Tampil').map(p => p.ID));
-      state.compareIds = state.compareIds.filter(id => activeIds.has(id));
-
+      const visibleIds = new Set(state.produk.filter(p => p.StatusTampil === 'Tampil').map(p => p.ID));
+      state.compareIds = state.compareIds.filter(id => visibleIds.has(id));
       const count = state.compareIds.length;
-      document.getElementById('navCompareCount').textContent = count;
-      const bar = document.getElementById('floatingCompareBar');
 
-      if (state.viewMode === 'public' && state.publicTab === 'catalog' && count > 0) {
-        bar.classList.remove('hidden');
-        document.getElementById('floatCount').textContent = count;
-        const itemsHtml = state.compareIds.map(id => {
-          const p = state.produk.find(item => item.ID === id);
-          return p ? `<span class="floating-dot">${escapeHtml(p.NamaProduk)}</span>` : '';
-        }).join('');
-        document.getElementById('floatItems').innerHTML = itemsHtml;
-      } else {
-        bar.classList.add('hidden');
+      const navCount = document.getElementById('navCompareCount');
+      if (navCount) navCount.textContent = count;
+
+      const bar = document.getElementById('floatingCompareBar');
+      const floatCount = document.getElementById('floatCount');
+      const floatItems = document.getElementById('floatItems');
+
+      if (bar && floatCount && floatItems) {
+        floatCount.textContent = count;
+        if (count > 0 && state.viewMode === 'public' && state.publicTab === 'catalog') {
+          floatItems.innerHTML = state.compareIds
+            .map(id => state.produk.find(p => p.ID === id))
+            .filter(Boolean)
+            .map(p => `<span class="floating-dot">${escapeHtml(p.NamaProduk)}</span>`)
+            .join('');
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+    }
+
+    function switchPublicView(tab) {
+      state.viewMode = 'public';
+      state.publicTab = tab;
+      const publicNav = document.getElementById('publicNav');
+      if (publicNav) publicNav.classList.remove('hidden');
+
+      const navCatalogBtn = document.getElementById('navCatalogBtn');
+      const navCompareBtn = document.getElementById('navCompareBtn');
+      if (navCatalogBtn) navCatalogBtn.classList.toggle('active', tab === 'catalog');
+      if (navCompareBtn) navCompareBtn.classList.toggle('active', tab === 'compare');
+
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const root = document.getElementById('toastRoot');
+      if (!root) return;
+      root.innerHTML = `<div class="toast">${escapeHtml(message)}</div>`;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        root.innerHTML = '';
+      }, 3200);
+    }
+
+    /**
+     * Memuat data terbaru dari file publik ./data.json di GitHub Pages
+     * agar semua pengunjung di HP / Chrome mana pun melihat data yang sama.
+     */
+    async function loadFromPublicDataJson() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          if (Array.isArray(data.kategori) && data.kategori.length > 0) {
+            state.kategori = data.kategori;
+            saveKategori();
+          }
+          if (Array.isArray(data.produk) && data.produk.length > 0) {
+            state.produk = data.produk;
+            saveProduk();
+          }
+          if (data.config && typeof data.config === 'object') {
+            state.config = { ...DEFAULT_CONFIG, ...data.config };
+            saveConfig();
+          }
+          updateCompareUI();
+          renderApp();
+        }
+      } catch (err) {
+        // Jika data.json belum ada, tetap gunakan data lokal/default
+      }
+    }
+
+    /**
+     * Encode string UTF-8 ke Base64 dengan aman untuk GitHub Contents API
+     */
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    /**
+     * Mengirim perubahan produk, kategori, dan konfigurasi ke data.json di GitHub
+     */
+    async function publishToGitHub() {
+      const gh = getGhSyncConfig();
+      if (!gh.token || !gh.owner || !gh.repo) {
+        showToast('Isi GitHub Token dulu di menu Konfigurasi WA & Sheets.');
+        openSettingsModal();
+        return;
+      }
+
+      const btn = document.getElementById('btnPublishGithub');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan ke GitHub...';
+      }
+
+      try {
+        const apiBase = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${gh.path}`;
+        const headers = {
+          'Authorization': `Bearer ${gh.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // Cek apakah file data.json sudah ada untuk mendapatkan SHA terbaru
+        let sha = null;
+        const checkRes = await fetch(`${apiBase}?ref=${encodeURIComponent(gh.branch)}&t=${Date.now()}`, { headers });
+        if (checkRes.ok) {
+          const checkJson = await checkRes.json();
+          sha = checkJson.sha || null;
+        }
+
+        const payload = {
+          updatedAt: nowTimestamp(),
+          config: state.config,
+          kategori: state.kategori,
+          produk: state.produk
+        };
+
+        const body = {
+          message: `Update katalog NutriBest (${nowTimestamp()})`,
+          content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+          branch: gh.branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiBase, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        showToast('Berhasil dipublish ke GitHub! Tunggu ±30 detik untuk tampil di semua device.');
+      } catch (err) {
+        showToast(`Gagal publish ke GitHub: ${err.message}`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '☁ Publish ke GitHub';
+        }
       }
     }
 
@@ -2836,6 +2940,7 @@
             <h2 style="font-family:'Fraunces',Georgia,serif;font-size:1.38rem;font-weight:700;color:var(--deep-green);margin-top:2px;">Halo, ${escapeHtml(state.session.NamaLengkap)}</h2>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPublishGithub" onclick="publishToGitHub()">☁ Publish ke GitHub</button>
             <button type="button" class="btn btn-soft btn-sm" onclick="openSettingsModal()">⚙ Konfigurasi WA & Sheets</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="switchPublicView('catalog')">Lihat Katalog Publik</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="logoutAdmin()">Keluar</button>
@@ -3396,6 +3501,64 @@
       return String(header || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
     }
 
+    /**
+     * Auto-deteksi baris header (dalam 5 baris pertama) dan pemetaan kolom fleksibel
+     * sehingga tetap aman meski urutan kolom berubah, ada kolom baru di tengah, atau pindah sheet.
+     */
+    const PRODUCT_FIELD_ALIASES = {
+      id: ['id', 'idproduk', 'kode', 'kodeproduk'],
+      dibuat: ['dibuat', 'tanggal', 'createdat', 'timestamp'],
+      namaproduk: ['namaproduk', 'produk', 'nama', 'productname', 'name'],
+      kategorijenis: ['idkategorijenis', 'kategorijenis', 'pilihkategorijenis', 'jenis', 'jenissuplemen'],
+      kategorimanfaat: ['idkategorimanfaat', 'kategorimanfaat', 'pilihkategorimanfaat', 'fokuskategori', 'kategorifokus'],
+      harga: ['harga', 'hargarp', 'hargajual', 'hargaproduk', 'price'],
+      urlfoto: ['urlfoto', 'urlfotoproduk', 'fotoproduk', 'foto', 'gambar', 'imageurl', 'linkfoto', 'urlgambar', 'image'],
+      bentuksediaan: ['bentuksediaan', 'bentuk', 'sediaan', 'form'],
+      isikemasan: ['isikemasan', 'kemasanisi', 'kemasandanisi', 'kemasan', 'isi', 'ukuran'],
+      kandunganutama: ['kandunganutama', 'kandungan', 'komposisi', 'ingredients'],
+      jenisekstrak: ['jenisekstrak', 'ekstrak', 'extract'],
+      manfaat: ['manfaat', 'manfaatproduk', 'khasiat', 'fungsi', 'benefits'],
+      cocokuntuk: ['cocokuntuk', 'target', 'untuksiapa', 'rekomendasiuntuk', 'sasaran'],
+      keunggulan: ['keunggulan', 'kelebihan', 'nilailebih', 'highlights'],
+      aturanpakai: ['aturanpakai', 'carapakai', 'aturankonsumsi', 'carakonsumsi', 'dosis', 'pemakaian'],
+      statustampil: ['statustampil', 'status', 'visibilitas', 'tampil']
+    };
+
+    function findHeaderRowIndex(rows, targetAliases = ['namaproduk']) {
+      const limit = Math.min(rows.length, 5);
+      for (let i = 0; i < limit; i++) {
+        const normalized = rows[i].map(normalizeHeaderKey);
+        if (normalized.some(h => targetAliases.includes(h))) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
+    function buildColumnIndexMap(headerRow) {
+      const normalizedHeaders = headerRow.map(normalizeHeaderKey);
+      const colMap = {};
+
+      Object.keys(PRODUCT_FIELD_ALIASES).forEach(field => {
+        const aliases = PRODUCT_FIELD_ALIASES[field];
+        // Prioritaskan kecocokan persis (exact match)
+        let idx = normalizedHeaders.findIndex(h => h && aliases.includes(h));
+        // Jika belum ketemu, gunakan pencocokan sebagian (partial match) khusus field aman
+        if (idx === -1 && field !== 'id' && field !== 'manfaat') {
+          idx = normalizedHeaders.findIndex(h => h && aliases.some(a => a.length >= 5 && h.includes(a)));
+        }
+        if (idx !== -1) colMap[field] = idx;
+      });
+
+      return colMap;
+    }
+
+    function getMappedValue(row, colMap, field) {
+      const idx = colMap[field];
+      if (idx === undefined) return undefined;
+      return row[idx] !== undefined ? String(row[idx]).trim() : '';
+    }
+
     function parseHargaCsv(rawVal) {
       if (rawVal === undefined || rawVal === null || String(rawVal).trim() === '') return null;
       let cleaned = String(rawVal).trim().replace(/[.,]00$/, '');
@@ -3434,10 +3597,10 @@
           showToast('File CSV kosong atau tidak memiliki baris data.');
           return;
         }
-        const headers = rows[0].map(h => normalizeHeaderKey(h));
-        const hasNamaProduk = headers.includes('namaproduk');
-        if (!hasNamaProduk) {
-          showToast('Header CSV tidak terbaca. Pastikan ada kolom "NamaProduk" di baris pertama.');
+        const headerIdx = findHeaderRowIndex(rows, PRODUCT_FIELD_ALIASES.namaproduk);
+        const colMap = buildColumnIndexMap(rows[headerIdx]);
+        if (colMap.namaproduk === undefined) {
+          showToast('Header CSV tidak terbaca. Pastikan ada kolom "Nama Produk" di baris awal.');
           return;
         }
 
@@ -3445,20 +3608,26 @@
         let addedCount = 0;
         const initialKatCount = state.kategori.length;
 
-        for (let r = 1; r < rows.length; r++) {
-          const obj = {};
-          headers.forEach((h, i) => {
-            if (h) obj[h] = (rows[r][i] || '').trim();
-          });
-          if (!obj.namaproduk) continue;
+        for (let r = headerIdx + 1; r < rows.length; r++) {
+          const row = rows[r];
+          const namaProduk = getMappedValue(row, colMap, 'namaproduk');
+          if (!namaProduk) continue;
 
-          const rawJenis = obj.idkategorijenis ?? obj.kategorijenis ?? obj.jenis;
-          const rawManfaat = obj.idkategorimanfaat ?? obj.kategorimanfaat;
-          const rawHarga = obj.harga ?? obj.hargarp ?? obj.hargajual ?? obj.price;
-          const rawBentuk = obj.bentuksediaan ?? obj.bentuk;
-          const rawKemasan = obj.isikemasan ?? obj.kemasanisi ?? obj.kemasandanisi ?? obj.kemasan;
-          const rawKandungan = obj.kandunganutama ?? obj.kandungan;
-          const rawAturan = obj.aturanpakai ?? obj.carapakai ?? obj.dosis;
+          const idVal = getMappedValue(row, colMap, 'id');
+          const dibuatVal = getMappedValue(row, colMap, 'dibuat');
+          const rawJenis = getMappedValue(row, colMap, 'kategorijenis');
+          const rawManfaat = getMappedValue(row, colMap, 'kategorimanfaat');
+          const rawHarga = getMappedValue(row, colMap, 'harga');
+          const rawFoto = getMappedValue(row, colMap, 'urlfoto');
+          const rawBentuk = getMappedValue(row, colMap, 'bentuksediaan');
+          const rawKemasan = getMappedValue(row, colMap, 'isikemasan');
+          const rawKandungan = getMappedValue(row, colMap, 'kandunganutama');
+          const rawEkstrak = getMappedValue(row, colMap, 'jenisekstrak');
+          const rawManfaatText = getMappedValue(row, colMap, 'manfaat');
+          const rawCocok = getMappedValue(row, colMap, 'cocokuntuk');
+          const rawKeunggulan = getMappedValue(row, colMap, 'keunggulan');
+          const rawAturan = getMappedValue(row, colMap, 'aturanpakai');
+          const rawStatus = getMappedValue(row, colMap, 'statustampil');
           const parsedHarga = parseHargaCsv(rawHarga);
 
           const resolvedJenis = rawJenis !== undefined
@@ -3474,12 +3643,12 @@
             : undefined;
 
           let existingIdx = -1;
-          if (obj.id) {
-            existingIdx = state.produk.findIndex(p => p.ID === obj.id);
+          if (idVal) {
+            existingIdx = state.produk.findIndex(p => p.ID === idVal);
           }
           if (existingIdx === -1) {
             existingIdx = state.produk.findIndex(
-              p => p.NamaProduk.toLowerCase() === obj.namaproduk.toLowerCase()
+              p => p.NamaProduk.toLowerCase() === namaProduk.toLowerCase()
             );
           }
 
@@ -3487,42 +3656,42 @@
             const prev = state.produk[existingIdx];
             state.produk[existingIdx] = {
               ...prev,
-              NamaProduk: obj.namaproduk,
+              NamaProduk: namaProduk,
               IDKategoriJenis: resolvedJenis !== undefined ? resolvedJenis : prev.IDKategoriJenis,
               IDKategoriManfaat: resolvedManfaat !== undefined ? resolvedManfaat : prev.IDKategoriManfaat,
               Harga: parsedHarga !== null ? parsedHarga : prev.Harga,
-              URLFoto: obj.urlfoto !== undefined ? obj.urlfoto : prev.URLFoto,
+              URLFoto: rawFoto !== undefined ? rawFoto : prev.URLFoto,
               BentukSediaan: rawBentuk !== undefined ? (rawBentuk || prev.BentukSediaan) : prev.BentukSediaan,
               IsiKemasan: rawKemasan !== undefined ? (rawKemasan || prev.IsiKemasan) : prev.IsiKemasan,
               KandunganUtama: rawKandungan !== undefined ? (rawKandungan || prev.KandunganUtama) : prev.KandunganUtama,
-              JenisEkstrak: obj.jenisekstrak !== undefined ? obj.jenisekstrak : prev.JenisEkstrak,
-              Manfaat: obj.manfaat !== undefined ? obj.manfaat : prev.Manfaat,
-              CocokUntuk: obj.cocokuntuk !== undefined ? obj.cocokuntuk : prev.CocokUntuk,
-              Keunggulan: obj.keunggulan !== undefined ? obj.keunggulan : prev.Keunggulan,
+              JenisEkstrak: rawEkstrak !== undefined ? rawEkstrak : prev.JenisEkstrak,
+              Manfaat: rawManfaatText !== undefined ? rawManfaatText : prev.Manfaat,
+              CocokUntuk: rawCocok !== undefined ? rawCocok : prev.CocokUntuk,
+              Keunggulan: rawKeunggulan !== undefined ? rawKeunggulan : prev.Keunggulan,
               AturanPakai: rawAturan !== undefined ? (rawAturan || prev.AturanPakai) : prev.AturanPakai,
-              StatusTampil: obj.statustampil !== undefined
-                ? ((obj.statustampil || '').toLowerCase() === 'sembunyikan' ? 'Sembunyikan' : 'Tampil')
+              StatusTampil: rawStatus !== undefined
+                ? (rawStatus.toLowerCase() === 'sembunyikan' ? 'Sembunyikan' : 'Tampil')
                 : prev.StatusTampil
             };
             updatedCount++;
           } else {
             state.produk.push({
-              ID: obj.id || 'PRD-' + String(Date.now() + r).slice(-6),
-              Dibuat: obj.dibuat || nowTimestamp(),
-              NamaProduk: obj.namaproduk,
+              ID: idVal || 'PRD-' + String(Date.now() + r).slice(-6),
+              Dibuat: dibuatVal || nowTimestamp(),
+              NamaProduk: namaProduk,
               IDKategoriJenis: resolvedJenis || '',
               IDKategoriManfaat: resolvedManfaat || '',
               Harga: parsedHarga !== null ? parsedHarga : 0,
-              URLFoto: obj.urlfoto || '',
+              URLFoto: rawFoto || '',
               BentukSediaan: rawBentuk || '-',
               IsiKemasan: rawKemasan || '-',
               KandunganUtama: rawKandungan || '-',
-              JenisEkstrak: obj.jenisekstrak || '',
-              Manfaat: obj.manfaat || '',
-              CocokUntuk: obj.cocokuntuk || '',
-              Keunggulan: obj.keunggulan || '',
+              JenisEkstrak: rawEkstrak || '',
+              Manfaat: rawManfaatText || '',
+              CocokUntuk: rawCocok || '',
+              Keunggulan: rawKeunggulan || '',
               AturanPakai: rawAturan || '-',
-              StatusTampil: (obj.statustampil || '').toLowerCase() === 'sembunyikan' ? 'Sembunyikan' : 'Tampil'
+              StatusTampil: (rawStatus || '').toLowerCase() === 'sembunyikan' ? 'Sembunyikan' : 'Tampil'
             });
             addedCount++;
           }
@@ -3807,6 +3976,7 @@
      */
     function openSettingsModal() {
       const currentHero = state.config.heroImageUrl || '';
+      const gh = getGhSyncConfig();
       document.getElementById('modalRoot').innerHTML = `
         <div class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
           <div class="modal-box">
@@ -3847,6 +4017,27 @@
               <div class="form-group">
                 <label>URL CSV Google Sheets — Sheet Kategori (Opsional)</label>
                 <input type="url" id="cfgSheetKategori" class="form-control" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" value="${escapeHtml(state.config.sheetKategoriCsvUrl)}" />
+              </div>
+
+              <div style="margin-top:6px;padding:14px;border-radius:16px;background:var(--soft-green);border:1px solid var(--border);display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <strong style="color:var(--deep-green);font-size:0.9rem;">Sinkronisasi Publik ke GitHub (data.json)</strong>
+                  <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">Token hanya tersimpan di browser Anda sendiri. Setelah simpan, klik tombol <strong>☁ Publish ke GitHub</strong> di halaman Admin agar semua pengunjung melihat perubahan Anda.</p>
+                </div>
+                <div class="form-group">
+                  <label>GitHub Personal Access Token (izin Contents: Read & Write)</label>
+                  <input type="password" id="cfgGhToken" class="form-control" placeholder="github_pat_... atau ghp_..." value="${escapeHtml(gh.token)}" />
+                </div>
+                <div class="form-grid" style="gap:10px;">
+                  <div class="form-group">
+                    <label>Username GitHub</label>
+                    <input type="text" id="cfgGhOwner" class="form-control" value="${escapeHtml(gh.owner)}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nama Repository</label>
+                    <input type="text" id="cfgGhRepo" class="form-control" value="${escapeHtml(gh.repo)}" />
+                  </div>
+                </div>
               </div>
 
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:6px;">
@@ -3906,6 +4097,18 @@
       state.config.heroImageUrl = document.getElementById('cfgHeroImg').value.trim();
       state.config.sheetProdukCsvUrl = document.getElementById('cfgSheetProduk').value.trim();
       state.config.sheetKategoriCsvUrl = document.getElementById('cfgSheetKategori').value.trim();
+
+      const ghTokenEl = document.getElementById('cfgGhToken');
+      if (ghTokenEl) {
+        saveGhSyncConfig({
+          owner: document.getElementById('cfgGhOwner').value.trim() || DEFAULT_GH_SYNC.owner,
+          repo: document.getElementById('cfgGhRepo').value.trim() || DEFAULT_GH_SYNC.repo,
+          branch: DEFAULT_GH_SYNC.branch,
+          path: DEFAULT_GH_SYNC.path,
+          token: ghTokenEl.value.trim()
+        });
+      }
+
       try {
         saveConfig();
       } catch (err) {
@@ -3946,22 +4149,52 @@
           const csvPrd = await resPrd.text();
           const rowsPrd = parseCsvText(csvPrd);
           if (rowsPrd.length > 1) {
-            const headers = rowsPrd[0].map(h => h.trim());
-            const parsedPrd = [];
-            for (let i = 1; i < rowsPrd.length; i++) {
-              const obj = {};
-              headers.forEach((h, idx) => obj[h] = (rowsPrd[i][idx] || '').trim());
-              if (obj.NamaProduk) {
+            const headerIdx = findHeaderRowIndex(rowsPrd, PRODUCT_FIELD_ALIASES.namaproduk);
+            const colMap = buildColumnIndexMap(rowsPrd[headerIdx]);
+            if (colMap.namaproduk !== undefined) {
+              const parsedPrd = [];
+              const initialKatCount = state.kategori.length;
+
+              for (let i = headerIdx + 1; i < rowsPrd.length; i++) {
+                const row = rowsPrd[i];
+                const namaProduk = getMappedValue(row, colMap, 'namaproduk');
+                if (!namaProduk) continue;
+
+                const rawJenis = getMappedValue(row, colMap, 'kategorijenis');
+                const rawManfaat = getMappedValue(row, colMap, 'kategorimanfaat');
+                const rawHarga = getMappedValue(row, colMap, 'harga');
+                const rawStatus = getMappedValue(row, colMap, 'statustampil');
+
+                const resolvedJenis = rawJenis ? resolveOrCreateKategoriId(rawJenis, 'Jenis') : '';
+                const resolvedManfaat = rawManfaat
+                  ? String(rawManfaat).split(',').map(s => resolveOrCreateKategoriId(s, 'Manfaat')).filter(Boolean).join(',')
+                  : '';
+
                 parsedPrd.push({
-                  ...obj,
-                  Harga: Number(String(obj.Harga || '0').replace(/[^\d]/g, '')) || 0,
-                  StatusTampil: obj.StatusTampil === 'Sembunyikan' ? 'Sembunyikan' : 'Tampil'
+                  ID: getMappedValue(row, colMap, 'id') || 'PRD-' + String(Date.now() + i).slice(-6),
+                  Dibuat: getMappedValue(row, colMap, 'dibuat') || nowTimestamp(),
+                  NamaProduk: namaProduk,
+                  IDKategoriJenis: resolvedJenis,
+                  IDKategoriManfaat: resolvedManfaat,
+                  Harga: parseHargaCsv(rawHarga) || 0,
+                  URLFoto: getMappedValue(row, colMap, 'urlfoto') || '',
+                  BentukSediaan: getMappedValue(row, colMap, 'bentuksediaan') || '-',
+                  IsiKemasan: getMappedValue(row, colMap, 'isikemasan') || '-',
+                  KandunganUtama: getMappedValue(row, colMap, 'kandunganutama') || '-',
+                  JenisEkstrak: getMappedValue(row, colMap, 'jenisekstrak') || '',
+                  Manfaat: getMappedValue(row, colMap, 'manfaat') || '',
+                  CocokUntuk: getMappedValue(row, colMap, 'cocokuntuk') || '',
+                  Keunggulan: getMappedValue(row, colMap, 'keunggulan') || '',
+                  AturanPakai: getMappedValue(row, colMap, 'aturanpakai') || '-',
+                  StatusTampil: (rawStatus || '').toLowerCase() === 'sembunyikan' ? 'Sembunyikan' : 'Tampil'
                 });
               }
-            }
-            if (parsedPrd.length) {
-              state.produk = parsedPrd;
-              saveProduk();
+
+              if (state.kategori.length !== initialKatCount) saveKategori();
+              if (parsedPrd.length) {
+                state.produk = parsedPrd;
+                saveProduk();
+              }
             }
           }
         }
@@ -4000,6 +4233,7 @@
     window.onload = function () {
       loadState();
       renderApp();
+      loadFromPublicDataJson();
 
       // Buka otomatis modal detail produk jika diakses melalui link ?produk=ID
       const params = new URLSearchParams(window.location.search);
