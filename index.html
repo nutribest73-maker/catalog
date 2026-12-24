@@ -4047,55 +4047,53 @@
 
     function buildWaCopyText(p) {
       if (!p) return '';
+      const toSingleCleanText = (text) => {
+        if (!text || !String(text).trim()) return '';
+        return String(text)
+          .trim()
+          .split(/\r?\n+/)
+          .map(s => s.replace(/^[-•*]\s*/, '').trim())
+          .filter(Boolean)
+          .join(' ');
+      };
+
       const lines = [
         `*${String(p.NamaProduk || '').toUpperCase()}*`,
         '',
         `💰 *Harga: ${formatRupiahCompact(p.Harga)}*`
       ];
 
-      if (p.Manfaat && p.Manfaat.trim()) {
-        lines.push('', p.Manfaat.trim());
+      const kandungan = toSingleCleanText(p.KandunganUtama);
+      if (kandungan) {
+        const ekstrak = toSingleCleanText(p.JenisEkstrak);
+        lines.push('', `*✨ Kandungan Utama*\n- ${kandungan}${ekstrak ? ` (${ekstrak})` : ''}`);
       }
 
-      const kandunganBullets = splitToBullets(p.KandunganUtama, 'comma');
-      if (p.JenisEkstrak && p.JenisEkstrak.trim()) {
-        kandunganBullets.push(`Menggunakan ${p.JenisEkstrak.trim()}`);
-      }
-      if (p.BentukSediaan && p.BentukSediaan.trim()) {
-        kandunganBullets.push(p.BentukSediaan.trim());
-      }
-      if (kandunganBullets.length) {
-        lines.push('', '*✨ Kandungan Utama*');
-        kandunganBullets.forEach(item => lines.push(`- ${item}`));
+      const manfaat = toSingleCleanText(p.Manfaat);
+      if (manfaat) {
+        lines.push('', `*🌿 Manfaat*\n- ${manfaat}`);
       }
 
-      if (p.Manfaat && p.Manfaat.trim()) {
-        const manfaatItems = splitToBullets(p.Manfaat, 'comma').map(m => {
-          const cap = m.charAt(0).toUpperCase() + m.slice(1);
-          return cap.endsWith('.') ? cap : `${cap}.`;
-        });
-        if (manfaatItems.length) {
-          lines.push('', '*🌿 Manfaat*');
-          manfaatItems.forEach(item => lines.push(`- ${item}`));
-        }
+      const infoParts = [];
+      if (p.IsiKemasan && p.IsiKemasan.trim()) infoParts.push(p.IsiKemasan.trim());
+      if (p.BentukSediaan && p.BentukSediaan.trim()) infoParts.push(`Bentuk ${p.BentukSediaan.trim()}`);
+      if (infoParts.length) {
+        lines.push('', `*📦 Informasi Produk*\n- ${infoParts.join(' • ')}`);
       }
 
-      lines.push('', '*📦 Informasi Produk*');
-      if (p.IsiKemasan && p.IsiKemasan.trim()) lines.push(`- Isi / Kemasan: ${p.IsiKemasan.trim()}`);
-      if (p.BentukSediaan && p.BentukSediaan.trim()) lines.push(`- Bentuk: ${p.BentukSediaan.trim()}`);
-      if (p.Keunggulan && p.Keunggulan.trim()) {
-        splitToBullets(p.Keunggulan, 'comma').forEach(k => {
-          const cap = k.charAt(0).toUpperCase() + k.slice(1);
-          lines.push(`- ${cap.endsWith('.') ? cap : `${cap}.`}`);
-        });
+      const keunggulan = toSingleCleanText(p.Keunggulan);
+      if (keunggulan) {
+        lines.push('', `*⭐ Keunggulan*\n- ${keunggulan}`);
       }
 
-      if (p.CocokUntuk && p.CocokUntuk.trim()) {
-        lines.push('', '*👤 Cocok Untuk*', p.CocokUntuk.trim());
+      const cocokUntuk = toSingleCleanText(p.CocokUntuk);
+      if (cocokUntuk) {
+        lines.push('', `*👤 Cocok Untuk*\n- ${cocokUntuk}`);
       }
 
-      if (p.AturanPakai && p.AturanPakai.trim()) {
-        lines.push('', '*💊 Aturan Konsumsi*', p.AturanPakai.trim());
+      const aturanPakai = toSingleCleanText(p.AturanPakai);
+      if (aturanPakai) {
+        lines.push('', `*💊 Aturan Konsumsi*\n- ${aturanPakai}`);
       }
 
       lines.push(
